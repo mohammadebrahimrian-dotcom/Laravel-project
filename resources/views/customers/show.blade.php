@@ -30,6 +30,15 @@
         </div>
 
         <br>
+        <h3>Linked account</h3>
+        <p>{{ $customer->user?->email ?? 'No AWCC user account linked' }}</p>
+        <h3>SIM cards</h3>
+        <ul>@forelse ($customer->simcards as $simcard)<li>{{ $simcard->number }} — {{ $simcard->type }} ({{ $simcard->status }})</li>@empty<li>No SIM cards linked.</li>@endforelse</ul>
+        <h3>Billing records</h3>
+        <ul>@forelse ($customer->billings as $bill)<li>{{ number_format((float) $bill->amount, 2) }} AFN — {{ $bill->status }}</li>@empty<li>No billing records linked.</li>@endforelse</ul>
+        <h3>Subscribed services</h3>
+        <ul>@forelse ($customer->services as $service)<li>{{ $service->name }}</li>@empty<li>No services subscribed.</li>@endforelse</ul>
+        <br>
         <a class="btn btn-warning" href="{{ route('customers.edit', $customer['id']) }}">Edit Customer</a>
         <a class="btn btn-secondary" href="{{ route('customers.index') }}">Back to Customers</a>
     </div>

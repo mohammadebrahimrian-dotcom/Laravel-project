@@ -26,8 +26,18 @@
             @csrf
 
             <div class="form-group">
-                <label for="customer">Customer Name</label>
-                <input id="customer" type="text" name="customer" placeholder="Enter customer name" required>
+                <label for="customer_id">Customer</label>
+                <select id="customer_id" name="customer_id" required>
+                    <option value="">Select customer</option>
+                    @foreach ($customers as $customer)
+                        <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>{{ $customer->name }} — {{ $customer->phone }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="due_date">Payment due date (optional)</label>
+                <input id="due_date" type="date" name="due_date" value="{{ old('due_date') }}">
             </div>
 
             <div class="form-group">

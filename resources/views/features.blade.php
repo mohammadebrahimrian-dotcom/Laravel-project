@@ -50,7 +50,7 @@
                     </div>
 
                     <div class="feature-detail">
-                        <div class="feature-detail-icon"><img src="{{ asset('icons8-call-50.png') }}" alt="" width="50"></div>
+                        <div class="feature-detail-icon">📞</div>
                         <h3>د غوښتنلیکونو تعقیب</h3>
                         <p>دا ماډل د ټولو غوښتنلیکونو ریکارډونه ساتي. تاسو کولای شئ:</p>
                         <ul>

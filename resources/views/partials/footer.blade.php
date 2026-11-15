@@ -43,19 +43,11 @@
             <p>ټیلیفون: 0700123456</p>
             <p>Email: info@awcc.af</p>
 
-            <div class="footer-social">
-                <a href="#" aria-label="Facebook">
-                    <img src="{{ asset('facebook.png') }}" alt="Facebook">
-                </a>
-                <a href="#" aria-label="Twitter">
-                    <img src="{{ asset('icons8-twitter-50.png') }}" alt="Twitter">
-                </a>
-                <a href="#" aria-label="Instagram">
-                    <img src="{{ asset('instagram.png') }}" alt="Instagram">
-                </a>
-                <a href="#" aria-label="LinkedIn">
-                    <img src="{{ asset('3d-linkedin-logo-icon-isolated-on-transparent-background-free-png.png') }}" alt="LinkedIn">
-                </a>
+            <div class="footer-social" aria-label="Social networks">
+                <span aria-hidden="true">f</span>
+                <span aria-hidden="true">X</span>
+                <span aria-hidden="true">◎</span>
+                <span aria-hidden="true">in</span>
             </div>
         </div>
 

@@ -2,103 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sarafi Management System</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AWCC Login</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .login-container {
-            width: 100%;
-            max-width: 400px;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
+        body{font-family:Arial,sans-serif;background:#f3f6fa;display:grid;place-items:center;min-height:100vh;margin:0}
+        main{background:#fff;padding:2rem;border-radius:12px;width:min(90%,400px);box-shadow:0 8px 30px #152b4618}
+        label{display:block;margin:1rem 0 .4rem}input{box-sizing:border-box;width:100%;padding:.75rem;border:1px solid #ccd4df;border-radius:6px}
+        button{margin-top:1.2rem;width:100%;padding:.8rem;background:#174ea6;color:#fff;border:0;border-radius:6px;cursor:pointer}
+        .error{color:#b42318}.success{color:#067647}
     </style>
 </head>
-
 <body>
-
-    <div class="login-container">
-        <h1>Login</h1>
-
-        <form>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    required
-                >
-            </div>
-
-            <button type="submit">Login</button>
-        </form>
-    </div>
-
+<main>
+    <h1>AWCC sign in</h1>
+    @if (session('success'))<p class="success">{{ session('success') }}</p>@endif
+    @if ($errors->any())<div class="error"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+    <form method="POST" action="{{ route('login.store') }}">
+        @csrf
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+        <label><input type="checkbox" name="remember" value="1" style="width:auto"> Remember me</label>
+        <button type="submit">Sign in</button>
+    </form>
+    <p>Need an account? <a href="{{ route('register') }}">Register</a></p>
+</main>
 </body>
 </html>

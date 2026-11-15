@@ -10,7 +10,7 @@
 <header>
 <div class="container header-container">
 
-<a href="index.html" class="logo">
+<a href="{{ url('/index') }}" class="logo">
 <span class="logo-icon">📡</span>
 <span>AWCC سیستم</span>
 </a>
@@ -27,17 +27,17 @@
 
 <nav>
 <ul class="nav-links">
-<li><a href="index.html">کور پاڼه</a></li>
-<li><a href="features.html">ځانګړتیاوې</a></li>
-<li><a href="customers.html">مشتریان</a></li>
-<li><a href="simcards.html">سیمکارتونه</a></li>
-<li><a href="billing.html">بیل/a></li>
-<li><a href="contact.html">اړیکه</a></li>
+<li><a href="{{ url('/index') }}">کور پاڼه</a></li>
+<li><a href="{{ url('/features') }}">ځانګړتیاوې</a></li>
+<li><a href="{{ url('/customers') }}">مشتریان</a></li>
+<li><a href="{{ url('/simcards') }}">سیمکارتونه</a></li>
+<li><a href="{{ url('/billing') }}">بیل</a></li>
+<li><a href="{{ url('/contact') }}">اړیکه</a></li>
 </ul>
 
 <div class="nav-buttons">
-<a href="#" class="btn btn-secondary">ننوتل</a>
-<a href="#" class="btn btn-highlight">نوم لیکنه</a>
+<a href="{{ route('login') }}" class="btn btn-secondary">ننوتل</a>
+<a href="{{ route('register') }}" class="btn btn-highlight">نوم لیکنه</a>
 </div>
 </nav>
 
@@ -69,8 +69,7 @@
 </label>
 </div>
 
-                             <!-- <button href="index.html" >ننوتل</button> -->
-<a href="index.html" class="btn btn-primary">کور پاڼه</a>
+<a href="{{ url('/index') }}" class="btn btn-primary">کور پاڼه</a>
 </form>
 
 <div class="login-footer">
@@ -93,10 +92,10 @@
                 
 <div class="footer-section">
 <h3>تړل شوي لینکونه</h3>
-<a href="index.html">کور پاڼه</a>
-<a href="features.html">ځانګړتیاوې</a>
-<a href="customers.html">مشتریان</a>
-<a href="simcards.html">سیمکارتونه</a>
+<a href="{{ url('/index') }}">کور پاڼه</a>
+<a href="{{ url('/features') }}">ځانګړتیاوې</a>
+<a href="{{ url('/customers') }}">مشتریان</a>
+<a href="{{ url('/simcards') }}">سیمکارتونه</a>
 </div>
 
 <div class="footer-section">
@@ -109,10 +108,10 @@
 <div class="footer-section">
 <h3>ټولې اړیکی</h3>
 <div class="social-links">
-<a href="#" class="Facebook"><img src="facebook.png" alt=""width="40px"></a>
-<a href="#" class="Twitter"><img src="icons8-twitter-50.png" alt=""width="40px"></a>
-<a href="#" class="Instagram"><img src="instagram.png" alt=""width="40px"></a>
-<a href="#" class="LinkedIn"><img src="3d-linkedin-logo-icon-isolated-on-transparent-background-free-png.png" alt=""width="40px"></a>
+<span class="social-link" aria-hidden="true">f</span>
+<span class="social-link" aria-hidden="true">X</span>
+<span class="social-link" aria-hidden="true">◎</span>
+<span class="social-link" aria-hidden="true">in</span>
 </div>
 </div>
 </div>

@@ -24,6 +24,8 @@
         <a class="btn btn-primary"
            href="{{ route('services.index') }}">Back to Services</a>
     </div>
+    <h3>Subscribed customers</h3>
+    <ul>@forelse ($service->customers as $customer)<li>{{ $customer->name }} ({{ $customer->phone }})</li>@empty<li>No customers subscribed.</li>@endforelse</ul>
 </main>
 </body>
 </html>

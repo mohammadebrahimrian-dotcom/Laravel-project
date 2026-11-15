@@ -41,6 +41,23 @@
                 <input id="email" type="email" name="email" value="{{ $customer['email'] }}" required>
             </div>
 
+            <div class="form-group">
+                <label for="user_id">Linked account (optional)</label>
+                <select id="user_id" name="user_id">
+                    <option value="">No account linked</option>
+                    @foreach ($users as $user)
+                        <option value="{{ $user->id }}" @selected(old('user_id', $customer->user_id) == $user->id)>{{ $user->name }} ({{ $user->email }})</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <fieldset class="relationship-list">
+                <legend>Subscribed services</legend>
+                @foreach ($services as $service)
+                    <label><input type="checkbox" name="service_ids[]" value="{{ $service->id }}" @checked(in_array($service->id, old('service_ids', $selectedServices)))> {{ $service->name }}</label>
+                @endforeach
+            </fieldset>
+
             <button class="btn btn-success" type="submit">Update Customer</button>
             <a class="btn btn-secondary" href="{{ route('customers.index') }}">Cancel</a>
         </form>

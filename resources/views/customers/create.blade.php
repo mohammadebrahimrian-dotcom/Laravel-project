@@ -72,6 +72,23 @@
         >
     </div>
 
+    <div class="form-group">
+        <label for="user_id">Linked account (optional)</label>
+        <select id="user_id" name="user_id">
+            <option value="">No account linked</option>
+            @foreach ($users as $user)
+                <option value="{{ $user->id }}" @selected(old('user_id') == $user->id)>{{ $user->name }} ({{ $user->email }})</option>
+            @endforeach
+        </select>
+    </div>
+
+    <fieldset class="relationship-list">
+        <legend>Subscribed services</legend>
+        @foreach ($services as $service)
+            <label><input type="checkbox" name="service_ids[]" value="{{ $service->id }}" @checked(in_array($service->id, old('service_ids', [])))> {{ $service->name }}</label>
+        @endforeach
+    </fieldset>
+
     <button class="btn btn-success" type="submit">
         Save Customer
     </button>

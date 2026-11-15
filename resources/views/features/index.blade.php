@@ -36,6 +36,7 @@
 
     @if(session('success'))
         <div class="card">
+            @include('partials.table-tools', ['filters' => [], 'sorts' => ['id' => 'ID', 'title' => 'Title', 'created_at' => 'Created']])
             <span class="badge">{{ session('success') }}</span>
         </div>
     @endif
@@ -98,6 +99,7 @@
                 @endforelse
             </tbody>
         </table>
+        <div class="table-pagination">{{ $features->links() }}</div>
     </div>
 
 </main>

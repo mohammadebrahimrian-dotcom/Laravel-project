@@ -28,6 +28,7 @@
     </div>
 
     <div class="card">
+        @include('partials.table-tools', ['filters' => ['status' => ['Paid', 'Pending']], 'sorts' => ['id' => 'ID', 'customer_name' => 'Customer', 'amount' => 'Amount', 'status' => 'Status', 'due_date' => 'Due date', 'created_at' => 'Created']])
         <table>
             <thead>
                 <tr>
@@ -38,7 +39,7 @@
                 @forelse ($bills as $bill)
                     <tr>
                         <td>{{ $bill['id'] }}</td>
-                        <td>{{ $bill['customer'] }}</td>
+                        <td>{{ $bill['customer_name'] }}</td>
                         <td>{{ number_format($bill['amount'], 2) }}</td>
                         <td><span class="badge">{{ $bill['status'] }}</span></td>
                         <td>
@@ -65,6 +66,7 @@
                 @endforelse
             </tbody>
         </table>
+        <div class="table-pagination">{{ $bills->links() }}</div>
     </div>
 </main>
 

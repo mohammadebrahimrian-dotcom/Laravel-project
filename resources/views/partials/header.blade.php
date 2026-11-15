@@ -4,9 +4,7 @@
     <div class="container header-container">
 
         <a href="{{ url('/index') }}" class="logo">
-            <span class="logo-icon">
-                <img src="{{ asset('wifi-signal_4009138.png') }}" alt="AWCC" width="40">
-            </span>
+            <span class="logo-icon" aria-hidden="true">📡</span>
             <span>AWCC سیستم</span>
         </a>
 
@@ -29,24 +27,21 @@
             </ul>
 
             <div class="nav-buttons">
-                <a href="{{ url('/login') }}" class="btn btn-secondary">ننوتل</a>
-                <a href="{{ url('/login') }}" class="btn btn-highlight">نوم لیکنه</a>
+                @auth
+                    @if (in_array(auth()->user()->role, ['Admin', 'Employee'], true))
+                        <a href="{{ route('manage.dashboard') }}" class="btn btn-secondary">مدیریت</a>
+                    @endif
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-highlight">وتل</button>
+                    </form>
+                @else
+                    <a href="{{ route('manage.login') }}" class="btn btn-secondary">مدیریت</a>
+                    <a href="{{ route('login') }}" class="btn btn-secondary">ننوتل</a>
+                    <a href="{{ route('register') }}" class="btn btn-highlight">نوم لیکنه</a>
+                @endauth
             </div>
         </nav>
 
     </div>
 </header>
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-
-    if (menuToggle && mainNav) {
-        menuToggle.addEventListener('click', function () {
-            mainNav.classList.toggle('active');
-        });
-    }
-});
-</script>

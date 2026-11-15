@@ -26,6 +26,16 @@
             @csrf
 
             <div class="form-group">
+                <label for="customer_id">Customer (optional)</label>
+                <select id="customer_id" name="customer_id">
+                    <option value="">No customer linked</option>
+                    @foreach ($customers as $customer)
+                        <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>{{ $customer->name }} — {{ $customer->phone }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
                 <label for="number">Phone Number</label>
                 <input id="number" type="tel" name="number" placeholder="Enter SIM number" required>
             </div>

@@ -29,7 +29,7 @@
             </div>
             <div class="detail-item">
                 <strong>Customer Name</strong>
-                {{ $bill['customer'] }}
+                {{ $bill['customer_name'] }}
             </div>
             <div class="detail-item">
                 <strong>Amount</strong>
@@ -38,6 +38,14 @@
             <div class="detail-item">
                 <strong>Payment Status</strong>
                 <span class="badge">{{ $bill['status'] }}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Due Date</strong>
+                {{ $bill->due_date?->format('Y-m-d') ?? 'Not scheduled' }}
+            </div>
+            <div class="detail-item">
+                <strong>Reminder sent</strong>
+                {{ $bill->notified_at?->format('Y-m-d H:i') ?? 'No' }}
             </div>
         </div>
 

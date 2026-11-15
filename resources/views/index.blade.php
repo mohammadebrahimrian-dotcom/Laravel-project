@@ -598,7 +598,7 @@ gap:var(--spacing-xs)
 <div class="features-grid">
 <div class="feature-card"><div class="feature-icon">👨🏼‍🤝‍👨🏽</div><h3>د مشتریانو مدیریت</h3><p>د ټولو مشتریانو معلومات، حالت، او حسابونه آسانه مدیریت کړئ.</p></div>
 <div class="feature-card"><div class="feature-icon">📱</div><h3>د سیمکارتونو مدیریت</h3><p>سیمکارتونه راجسټر کړئ، فعال او غیر فعال کړئ، اوپه هر څه یی سمبال کړئ.</p></div>
-<div class="feature-card"><div><img src="{{ asset('icons8-call-50.png') }}" alt="" width="50"></div><h3>د غوښتنلیکونو تعقیب</h3><p>د ټولو غوښتنلیکونو ریکارډونه وګورئ او تحلیل کړئ.</p></div>
+<div class="feature-card"><div class="feature-icon">📞</div><h3>د غوښتنلیکونو تعقیب</h3><p>د ټولو غوښتنلیکونو ریکارډونه وګورئ او تحلیل کړئ.</p></div>
 <div class="feature-card"><div class="feature-icon">💌</div><h3>د میسجونومدیریت</h3><p>میسجونه راولیږئ، وګورئ، او مدیریت کړئ.</p></div>
 <div class="feature-card"><div class="feature-icon">🌐</div><h3>انټرنیټ ډیټا بسته</h3><p>د انټرنیټ ډیټا بسته ایجاد کړئ، تخصیص کړئ، او مدیریت کړئ.</p></div>
 <div class="feature-card"><div class="feature-icon">💵</div><h3>بیل سیستم</h3><p>بیل فکتورې ایجاد کړئ، تادیاتو تعقیب کړئ، او حسابونه سمبال کړئ.</p></div>

@@ -28,10 +28,11 @@
     </div>
 
     <div class="card">
+        @include('partials.table-tools', ['filters' => [], 'sorts' => ['id' => 'ID', 'name' => 'Name', 'phone' => 'Phone', 'email' => 'Email', 'created_at' => 'Created']])
         <table>
             <thead>
                 <tr>
-                    <th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Actions</th>
+                    <th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>SIM cards</th><th>Bills</th><th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,6 +42,8 @@
                         <td>{{ $customer['name'] }}</td>
                         <td>{{ $customer['phone'] }}</td>
                         <td>{{ $customer['email'] }}</td>
+                        <td>{{ $customer['simcards_count'] }}</td>
+                        <td>{{ $customer['billings_count'] }}</td>
                         <!-- <td>
                             <a class="btn btn-primary" href="{{ route('customers.show', $customer['id']) }}">View</a>
                             <a class="btn btn-warning" href="{{ route('customers.edit', $customer['id']) }}">Edit</a>
@@ -73,10 +76,11 @@
 
                     </tr>
                 @empty
-                    <tr><td colspan="5">No customers found.</td></tr>
+                    <tr><td colspan="7">No customers found.</td></tr>
                 @endforelse
             </tbody>
         </table>
+        <div class="table-pagination">{{ $customers->links() }}</div>
     </div>
 </main>
 

@@ -34,6 +34,7 @@
     @endif
 
     <div class="card">
+        @include('partials.table-tools', ['filters' => ['status' => ['Active', 'Inactive']], 'sorts' => ['id' => 'ID', 'name' => 'Name', 'price' => 'Price', 'status' => 'Status', 'created_at' => 'Created']])
         <table>
             <thead>
                 <tr>
@@ -85,6 +86,7 @@
                 @endforelse
             </tbody>
         </table>
+        <div class="table-pagination">{{ $services->links() }}</div>
     </div>
 </main>
 

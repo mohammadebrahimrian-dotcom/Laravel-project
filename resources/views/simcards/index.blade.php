@@ -28,10 +28,11 @@
     </div>
 
     <div class="card">
+        @include('partials.table-tools', ['filters' => ['type' => ['Prepaid', 'Postpaid'], 'status' => ['Active', 'Inactive']], 'sorts' => ['id' => 'ID', 'number' => 'Number', 'type' => 'Type', 'status' => 'Status', 'created_at' => 'Created']])
         <table>
             <thead>
                 <tr>
-                    <th>ID</th><th>Phone Number</th><th>Type</th><th>Status</th><th>Actions</th>
+                    <th>ID</th><th>Phone Number</th><th>Customer</th><th>Type</th><th>Status</th><th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -39,6 +40,7 @@
                     <tr>
                         <td>{{ $simcard['id'] }}</td>
                         <td>{{ $simcard['number'] }}</td>
+                        <td>{{ $simcard->customer?->name ?? '—' }}</td>
                         <td>{{ $simcard['type'] }}</td>
                         <td><span class="badge">{{ $simcard['status'] }}</span></td>
                         <td>
@@ -62,10 +64,11 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5">No SIM cards found.</td></tr>
+                    <tr><td colspan="6">No SIM cards found.</td></tr>
                 @endforelse
             </tbody>
         </table>
+        <div class="table-pagination">{{ $simcards->links() }}</div>
     </div>
 </main>
 

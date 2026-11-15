@@ -67,6 +67,10 @@ h3 {
     font-size: 14px;
 }
 
+.text-danger {
+    color: #b42318;
+}
+
 .card {
     background: white;
     padding: 25px;
@@ -74,6 +78,40 @@ h3 {
     box-shadow: 0 3px 14px rgba(20, 40, 70, .08);
     margin-bottom: 22px;
     overflow-x: auto;
+}
+
+.table-tools {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.table-tools label {
+    min-width: 130px;
+    flex: 1;
+}
+
+.table-pagination {
+    margin-top: 18px;
+}
+
+.relationship-list {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 18px;
+}
+
+.relationship-list label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+.relationship-list input {
+    width: auto;
 }
 
 table {
