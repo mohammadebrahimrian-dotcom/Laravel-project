@@ -1,69 +1,72 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add SIM Card | AWCC</title>
-    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-    </div>
-</nav>
+@section('title', __('ui.add_sim_card').' | AWCC')
+@section('page_heading', __('ui.add_sim_card'))
+@section('topbar_title', __('ui.sim_cards'))
+@section('page_description', __('ui.register_simcard_description'))
 
-<main class="container">
-    <h1>Add SIM Card</h1>
-    <p class="muted">Enter the SIM card details.</p>
+@section('breadcrumb')
+    <a href="{{ route('manage.dashboard') }}">{{ __('ui.management') }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ route('simcards.index') }}">{{ __('ui.sim_cards') }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ __('ui.add') }}</span>
+@endsection
 
-    <div class="card">
+@section('content')
+    <section class="admin-form-panel" aria-labelledby="simcard-form-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="simcard-form-heading">{{ __('ui.simcard_info') }}</h2>
+                <p>{{ __('ui.simcard_form_help') }}</p>
+            </div>
+        </div>
+
         <form action="{{ route('simcards.store') }}" method="POST">
             @csrf
+            <div class="admin-form-grid">
+                <div class="admin-form-field">
+                    <label for="customer_id">{{ __('ui.customer') }} <span class="admin-field-optional">{{ __('ui.optional') }}</span></label>
+                    <select id="customer_id" name="customer_id" @error('customer_id') aria-invalid="true" @enderror>
+                        <option value="">{{ __('ui.no_customer_linked') }}</option>
+                        @foreach ($customers as $customer)
+                            <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>{{ $customer->name }} — {{ $customer->phone }}</option>
+                        @endforeach
+                    </select>
+                    @error('customer_id')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
 
-            <div class="form-group">
-                <label for="customer_id">Customer (optional)</label>
-                <select id="customer_id" name="customer_id">
-                    <option value="">No customer linked</option>
-                    @foreach ($customers as $customer)
-                        <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>{{ $customer->name }} — {{ $customer->phone }}</option>
-                    @endforeach
-                </select>
+                <div class="admin-form-field">
+                    <label for="number">{{ __('ui.phone_number') }}</label>
+                    <input id="number" type="tel" name="number" value="{{ old('number') }}" autocomplete="tel" required @error('number') aria-invalid="true" @enderror>
+                    @error('number')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="type">{{ __('ui.sim_type') }}</label>
+                    <select id="type" name="type" required @error('type') aria-invalid="true" @enderror>
+                        <option value="">{{ __('ui.select_type') }}</option>
+                        <option value="Prepaid" @selected(old('type') === 'Prepaid')>{{ __('ui.prepaid') }}</option>
+                        <option value="Postpaid" @selected(old('type') === 'Postpaid')>{{ __('ui.postpaid') }}</option>
+                    </select>
+                    @error('type')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="status">{{ __('ui.status') }}</label>
+                    <select id="status" name="status" required @error('status') aria-invalid="true" @enderror>
+                        <option value="">{{ __('ui.select_status') }}</option>
+                        <option value="Active" @selected(old('status') === 'Active')>{{ __('ui.status_active') }}</option>
+                        <option value="Inactive" @selected(old('status') === 'Inactive')>{{ __('ui.status_inactive') }}</option>
+                    </select>
+                    @error('status')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="number">Phone Number</label>
-                <input id="number" type="tel" name="number" placeholder="Enter SIM number" required>
+            <div class="admin-form-actions">
+                <button class="admin-button" type="submit">{{ __('ui.save_simcard') }}</button>
+                <a class="admin-button admin-button-cancel" href="{{ route('simcards.index') }}">{{ __('ui.cancel') }}</a>
             </div>
-
-            <div class="form-group">
-                <label for="type">SIM Card Type</label>
-                <select id="type" name="type" required>
-                    <option value="">Select type</option>
-                    <option value="Prepaid">Prepaid</option>
-                    <option value="Postpaid">Postpaid</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="status">Status</label>
-                <select id="status" name="status" required>
-                    <option value="">Select status</option>
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                </select>
-            </div>
-
-            <button class="btn btn-success" type="submit">Save SIM Card</button>
-            <a class="btn btn-secondary" href="{{ route('simcards.index') }}">Cancel</a>
         </form>
-    </div>
-</main>
-
-<footer class="footer">AWCC SIM Card Management System</footer>
-</body>
-</html>
+    </section>
+@endsection

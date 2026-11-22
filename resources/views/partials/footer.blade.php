@@ -2,48 +2,43 @@
 <footer class="main-footer">
     <div class="container footer-container">
 
-        <!-- د AWCC پېژندنه -->
         <div class="footer-section">
-            <h3>د AWCC سیستم</h3>
+            <h3>{{ __('public.awcc_system') }}</h3>
             <p>
-                افغان وایرلس د مخابراتي خدماتو وړاندې کوونکی شرکت دی
-                چې خپلو مشتریانو ته د اړیکو او انټرنېټ بېلابېل خدمات وړاندې کوي.
+                {{ __('public.company_description') }}
             </p>
         </div>
 
-        <!-- مهم لینکونه -->
         <div class="footer-section">
-            <h3>مهم لینکونه</h3>
+            <h3>{{ __('public.important_links') }}</h3>
             <ul>
-                <li><a href="{{ url('/index') }}">کور پاڼه</a></li>
-                <li><a href="{{ url('/features') }}">ځانګړتیاوې</a></li>
-                <li><a href="{{ url('/customers') }}">مشتریان</a></li>
-                <li><a href="{{ url('/simcards') }}">سیمکارتونه</a></li>
-                <li><a href="{{ url('/billing') }}">بیل</a></li>
-                <li><a href="{{ url('/contact') }}">اړیکه</a></li>
+                <li><a href="{{ url('/index') }}">{{ __('ui.home') }}</a></li>
+                <li><a href="{{ url('/features') }}">{{ __('ui.features') }}</a></li>
+                <li><a href="{{ url('/customers') }}">{{ __('ui.customers') }}</a></li>
+                <li><a href="{{ url('/simcards') }}">{{ __('ui.sim_cards') }}</a></li>
+                <li><a href="{{ url('/billing') }}">{{ __('ui.billing') }}</a></li>
+                <li><a href="{{ url('/contact') }}">{{ __('ui.contact') }}</a></li>
             </ul>
         </div>
 
-        <!-- خدمات -->
         <div class="footer-section">
-            <h3>زموږ خدمات</h3>
+            <h3>{{ __('public.our_services') }}</h3>
             <ul>
-                <li>د انټرنېټ خدمات</li>
-                <li>د غږیزو اړیکو خدمات</li>
-                <li>د SMS خدمات</li>
-                <li>د سیمکارتونو مدیریت</li>
-                <li>د بیلونو مدیریت</li>
+                <li>{{ __('public.internet_services') }}</li>
+                <li>{{ __('public.voice_services') }}</li>
+                <li>{{ __('public.sms_services') }}</li>
+                <li>{{ __('public.sim_management_service') }}</li>
+                <li>{{ __('public.billing_management_service') }}</li>
             </ul>
         </div>
 
-        <!-- د اړیکو معلومات -->
         <div class="footer-section">
-            <h3>له موږ سره اړیکه</h3>
-            <p>پته: کابل، افغانستان</p>
-            <p>ټیلیفون: 0700123456</p>
-            <p>Email: info@awcc.af</p>
+            <h3>{{ __('public.connect_with_us') }}</h3>
+            <p>{{ __('public.address') }}: کابل، افغانستان</p>
+            <p>{{ __('public.telephone') }}: 0705096313</p>
+            <p>{{ __('ui.email') }}: info@awcc.af</p>
 
-            <div class="footer-social" aria-label="Social networks">
+            <div class="footer-social" aria-label="{{ __('public.social_networks') }}">
                 <span aria-hidden="true">f</span>
                 <span aria-hidden="true">X</span>
                 <span aria-hidden="true">◎</span>
@@ -54,6 +49,6 @@
     </div>
 
     <div class="footer-bottom">
-        <p>© {{ date('Y') }} د AWCC سیستم. ټول حقوق خوندي دي.</p>
+        <p>© {{ date('Y') }} {{ __('public.awcc_system') }}. {{ __('public.all_rights_reserved') }}</p>
     </div>
 </footer>

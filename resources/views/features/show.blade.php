@@ -1,35 +1,20 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feature Details | AWCC</title>
+@section('title', __('ui.feature_details').' | AWCC')
+@section('topbar_title', __('ui.feature_details'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
+@endpush
 
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ url('/features') }}">Website</a>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-        <a href="{{ route('features.index') }}">Features</a>
-    </div>
-</nav>
-
-<main class="container">
-
-    <div class="page-heading">
+@section('content')
+<div class="page-heading">
         <div>
-            <h1>Feature Details</h1>
-            <p class="muted">View complete feature information.</p>
+            <h1>{{ __('ui.feature_details') }}</h1>
+            <p class="muted">{{ __('ui.feature_details_description') }}</p>
         </div>
 
-        <a href="{{ route('features.index') }}" class="btn btn-secondary">
-            Back to Features
+        <a href="{{ route('features.index') }}" class="admin-button admin-button-cancel">
+            {{ __('ui.back_to') }} {{ __('ui.features') }}
         </a>
     </div>
 
@@ -38,22 +23,22 @@
         <div class="details">
 
             <div class="detail-item">
-                <strong>ID</strong>
+                <strong>{{ __('ui.id') }}</strong>
                 {{ $feature['id'] }}
             </div>
 
             <div class="detail-item">
-                <strong>Icon</strong>
+                <strong>{{ __('ui.icon') }}</strong>
                 {{ $feature['icon'] ?? '—' }}
             </div>
 
             <div class="detail-item">
-                <strong>Feature Title</strong>
+                <strong>{{ __('ui.feature_title') }}</strong>
                 {{ $feature['title'] }}
             </div>
 
             <div class="detail-item">
-                <strong>Description</strong>
+                <strong>{{ __('ui.description') }}</strong>
                 {{ $feature['description'] }}
             </div>
 
@@ -61,7 +46,7 @@
 
         <hr style="margin: 25px 0; border: 1px solid #e4eaf2;">
 
-        <h3>Feature Points</h3>
+        <h3>{{ __('ui.feature_points') }}</h3>
 
         <ul style="padding-left: 25px;">
             @forelse($feature['points'] ?? [] as $point)
@@ -69,29 +54,21 @@
                     {{ $point }}
                 </li>
             @empty
-                <li>No feature points available.</li>
+                <li>{{ __('ui.no_feature_points') }}</li>
             @endforelse
         </ul>
 
         <div style="margin-top: 25px;">
             <a href="{{ route('features.edit', $feature['id']) }}"
-               class="btn btn-warning">
-                Edit Feature
+               class="admin-button admin-button-edit">
+                {{ __('ui.edit_feature') }}
             </a>
 
             <a href="{{ route('features.index') }}"
-               class="btn btn-secondary">
-                Back
+               class="admin-button admin-button-cancel">
+                {{ __('ui.back') }}
             </a>
         </div>
 
     </div>
-
-</main>
-
-<footer class="footer">
-    AWCC Feature Management System
-</footer>
-
-</body>
-</html>
+@endsection

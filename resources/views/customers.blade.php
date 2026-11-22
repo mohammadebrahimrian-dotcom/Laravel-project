@@ -1,39 +1,34 @@
-<!DOCTYPE html>
-<html lang="ps" dir="rtl">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مشتریان - AWCC سیستم</title>
-    <!-- <link rel="stylesheet" href="style.css"> -->
+@section('title', __('public.customers_page_title'))
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+@endpush
 
-</head>
-
-<body>
-    @include('partials.header')
-    <!-- Page Header -->
+@section('content')
+<!-- Page Header -->
     <section class="page-header">
         <div class="container">
-            <h1>مشتریان</h1>
-            <p>د افغان وایرلس ټول مشتریانو لیست</p>
+            <h1>{{ __('public.customers_page_heading') }}</h1>
+            <p>{{ __('public.customers_page_description') }}</p>
         </div>
     </section>
     <!-- Customers Table -->
     <section class="features">
         <div class="container">
             <div class="section-title">
-                <h2>مشتریانو لیست</h2>
-                <p>د ټولو مشتریانو تفصیلي معلومات</p>
+                <h2>{{ __('public.customers_list') }}</h2>
+                <p>{{ __('public.customers_details') }}</p>
             </div>
 
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>آی ډی</th>
-                            <th>نوم</th>
-                            <th>تلیفون شمېره</th>
+                            <th>{{ __('public.id') }}</th>
+                            <th>{{ __('ui.name') }}</th>
+                            <th>{{ __('ui.phone') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -45,7 +40,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3">تر اوسه مشتریان نشته</td>
+                                <td colspan="3">{{ __('public.no_customers') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -54,48 +49,4 @@
         </div>
     </section>
     <!-- Footer -->
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>د اړیکې معلومات</h3>
-                    <p>📶 کابل، افغانستان</p>
-                    <p>📞 0700123456</p>
-                    <p>✉️ info@awcc.af</p>
-                </div>
-
-                <div class="footer-section">
-                    <h3>تړل شوي لینکونه</h3>
-                    <a href="{{ url('/index') }}">کور پاڼه</a>
-                    <a href="{{ url('/features') }}">ځانګړتیاوې</a>
-                    <a href="{{ url('/customers') }}">مشتریان</a>
-                    <a href="{{ url('/simcards') }}">سیم کارتونه</a>
-                </div>
-
-                <div class="footer-section">
-                    <h3>قانوني معلومات</h3>
-                    <a href="#">د محرمیت پالیسي</a>
-                    <a href="#">د کارونې شرایط</a>
-                    <a href="#">د تایدشرایط</a>
-                </div>
-
-                <div class="footer-section">
-                    <h3>ټولې اړیکی</h3>
-                    <div class="social-links">
-                        <span class="social-link" aria-hidden="true">f</span>
-                        <span class="social-link" aria-hidden="true">X</span>
-                        <span class="social-link" aria-hidden="true">◎</span>
-                        <span class="social-link" aria-hidden="true">in</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>© 2026 د افغان وایرلس مخابراتي شرکت. ټول حقونه خوندي دي.</p>
-            </div>
-        </div>
-    </footer>
-</body>
-
-</html>
+@endsection

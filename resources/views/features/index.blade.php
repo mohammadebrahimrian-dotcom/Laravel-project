@@ -1,56 +1,42 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Features | AWCC</title>
+@section('title', __('ui.features').' | AWCC')
+@section('topbar_title', __('ui.features'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
+@endpush
 
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ url('/features') }}">Website</a>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-        <a href="{{ route('features.index') }}">Features</a>
-    </div>
-</nav>
-
-<main class="container">
-
-    <div class="page-heading">
+@section('content')
+<div class="page-heading">
         <div>
-            <h1>Features</h1>
-            <p class="muted">View and manage website features.</p>
+            <h1>{{ __('ui.features') }}</h1>
+            <p class="muted">{{ __('ui.feature_description') }}</p>
         </div>
 
-        <a class="btn btn-primary"
+        <a class="admin-button"
            href="{{ route('features.create') }}">
-            + Add Feature
+            + {{ __('ui.add_feature') }}
         </a>
     </div>
 
     @if(session('success'))
         <div class="card">
-            @include('partials.table-tools', ['filters' => [], 'sorts' => ['id' => 'ID', 'title' => 'Title', 'created_at' => 'Created']])
+            @include('partials.table-tools', ['filters' => [], 'sorts' => ['id' => __('ui.id'), 'title' => __('ui.title'), 'created_at' => __('ui.created')]])
             <span class="badge">{{ session('success') }}</span>
         </div>
     @endif
 
     <div class="card">
+        <div class="admin-table-wrap" role="region" aria-label="{{ __('ui.feature_record_region') }}" tabindex="0">
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Icon</th>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Points</th>
-                    <th>Actions</th>
+                    <th>{{ __('ui.id') }}</th>
+                    <th>{{ __('ui.icon') }}</th>
+                    <th>{{ __('ui.title') }}</th>
+                    <th>{{ __('ui.description') }}</th>
+                    <th>{{ __('ui.points') }}</th>
+                    <th class="admin-actions-column">{{ __('ui.actions') }}</th>
                 </tr>
             </thead>
 
@@ -67,15 +53,16 @@
                                 : ($feature['points'] ?? '—') }}
                         </td>
 
-                        <td>
-                            <a class="btn btn-primary"
+                        <td class="admin-actions-cell">
+                            <div class="admin-row-actions">
+                            <a class="admin-button admin-button-view admin-button-compact"
                                href="{{ route('features.show', $feature['id']) }}">
-                                View
+                                {{ __('ui.view') }}
                             </a>
 
-                            <a class="btn btn-warning"
+                            <a class="admin-button admin-button-edit admin-button-compact"
                                href="{{ route('features.edit', $feature['id']) }}">
-                                Edit
+                                {{ __('ui.edit') }}
                             </a>
 
                             <form action="{{ route('features.destroy', $feature['id']) }}"
@@ -85,28 +72,22 @@
                                 @method('DELETE')
 
                                 <button type="submit"
-                                        class="btn btn-danger"
-                                        onclick="return confirm('Are you sure you want to delete this feature?')">
-                                    Delete
+                                        class="admin-button admin-button-delete admin-button-compact"
+                                        onclick="return confirm(@json(__('ui.confirm_delete_feature')))">
+                                    {{ __('ui.delete') }}
                                 </button>
                             </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">No features found.</td>
+                        <td colspan="6">{{ __('ui.feature_empty') }}</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
-        <div class="table-pagination">{{ $features->links() }}</div>
+        </div>
+        <div class="table-pagination features-pagination">{{ $features->links() }}</div>
     </div>
-
-</main>
-
-<footer class="footer">
-    AWCC Feature Management System
-</footer>
-
-</body>
-</html>
+@endsection

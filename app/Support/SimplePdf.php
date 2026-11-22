@@ -17,10 +17,11 @@ class SimplePdf
             }
         }
 
-        $pageLines = array_chunk($wrapped ?: ['AWCC Report'], 44);
+        $pageLines = array_chunk($wrapped ?: ['AWCC Report'], 42);
+        $pageCount = count($pageLines);
         $objects = [
             1 => '<< /Type /Catalog /Pages 2 0 R >>',
-            3 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+            3 => '<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>',
         ];
         $pageReferences = [];
 
@@ -28,8 +29,9 @@ class SimplePdf
             $pageObject = 4 + ($index * 2);
             $contentObject = $pageObject + 1;
             $pageReferences[] = "{$pageObject} 0 R";
+            $lines[] = 'Page '.($index + 1).' of '.$pageCount;
 
-            $stream = "BT\n/F1 10 Tf\n50 760 Td\n";
+            $stream = "BT\n/F1 9 Tf\n35 760 Td\n";
             foreach ($lines as $line) {
                 $escaped = str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $line);
                 $stream .= "({$escaped}) Tj\n0 -16 Td\n";

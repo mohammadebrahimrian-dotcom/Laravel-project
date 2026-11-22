@@ -21,4 +21,22 @@ class Service extends Model
     {
         return $this->belongsToMany(Customer::class)->withTimestamps();
     }
+
+    public function simcards(): BelongsToMany
+    {
+        return $this->belongsToMany(Simcard::class)
+            ->using(ServiceSimcard::class)
+            ->withPivot([
+                'id',
+                'activated_at',
+                'expires_at',
+                'auto_renew',
+                'status',
+                'last_renewed_at',
+                'expiration_warning_sent_at',
+                'renewal_failed_at',
+                'renewal_failure_reason',
+            ])
+            ->withTimestamps();
+    }
 }

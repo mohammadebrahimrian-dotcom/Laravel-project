@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
@@ -30,14 +31,14 @@ class LoginController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
-                'email' => 'The provided credentials do not match our records.',
+                'email' => __('ui.invalid_credentials'),
             ]);
         }
 
         if (Auth::user()->status !== 'Active') {
             Auth::logout();
             throw ValidationException::withMessages([
-                'email' => 'This account is inactive. Contact an administrator.',
+                'email' => __('ui.inactive_account'),
             ]);
         }
 
@@ -55,20 +56,30 @@ class LoginController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['required', 'string', 'max:30'],
             'password' => ['required', 'confirmed', Password::defaults()],
         ]);
 
-        $user = User::create([
-            ...$validated,
-            'role' => 'Customer',
-        ]);
+        $user = DB::transaction(function () use ($validated): User {
+            $user = User::create([
+                ...$validated,
+                'role' => 'Customer',
+            ]);
+
+            $user->customer()->create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+            ]);
+
+            return $user;
+        });
 
         Auth::login($user);
         $request->session()->regenerate();
 
         return redirect()->route('login')
-            ->with('success', 'Your account has been created.');
+            ->with('success', __('ui.account_created'));
     }
 
     public function logout(Request $request)

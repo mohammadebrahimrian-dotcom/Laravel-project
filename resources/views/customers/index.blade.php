@@ -1,89 +1,99 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customers | AWCC</title>
-    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ url('/customers') }}">Website</a>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
+@section('title', __('ui.customers').' | AWCC')
+@section('page_heading', __('ui.customers'))
+@section('topbar_title', __('ui.customers'))
+@section('page_description', __('ui.customers_page_description'))
+
+@section('breadcrumb')
+    <a href="{{ route('manage.dashboard') }}">{{ __('ui.management') }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ __('ui.customers') }}</span>
+@endsection
+
+@section('content')
+    <div class="admin-page-actions">
+        <a class="admin-button" href="{{ route('customers.create') }}">
+            <x-icon name="plus" />
+            {{ __('ui.add_customer_title') }}
+        </a>
     </div>
-</nav>
 
-<main class="container">
-    <div class="page-heading">
-        <div>
-            <h1>Customers</h1>
-            <p class="muted">View and manage customer records.</p>
+    <section class="admin-stat-grid admin-record-summary" aria-label="{{ __('ui.customer_records') }}">
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon" aria-hidden="true">
+                <x-icon name="users" />
+            </span>
+            <div><p class="admin-stat-label">{{ __('ui.matching_customers') }}</p><p class="admin-stat-value">{{ number_format($customers->total()) }}</p></div>
+        </article>
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon is-success" aria-hidden="true">
+                <x-icon name="contact" />
+            </span>
+            <div><p class="admin-stat-label">{{ __('ui.on_this_page') }}</p><p class="admin-stat-value">{{ number_format($customers->count()) }}</p></div>
+        </article>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="customers-table-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="customers-table-heading">{{ __('ui.customer_directory') }}</h2>
+                <p>{{ __('ui.customer_search_help') }}</p>
+            </div>
         </div>
-        <a class="btn btn-primary" href="{{ route('customers.create') }}">+ Add Customer</a>
-    </div>
 
-    <div class="card">
-        @include('partials.table-tools', ['filters' => [], 'sorts' => ['id' => 'ID', 'name' => 'Name', 'phone' => 'Phone', 'email' => 'Email', 'created_at' => 'Created']])
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>SIM cards</th><th>Bills</th><th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($customers as $customer)
-                    <tr>
-                        <td>{{ $customer['id'] }}</td>
-                        <td>{{ $customer['name'] }}</td>
-                        <td>{{ $customer['phone'] }}</td>
-                        <td>{{ $customer['email'] }}</td>
-                        <td>{{ $customer['simcards_count'] }}</td>
-                        <td>{{ $customer['billings_count'] }}</td>
-                        <!-- <td>
-                            <a class="btn btn-primary" href="{{ route('customers.show', $customer['id']) }}">View</a>
-                            <a class="btn btn-warning" href="{{ route('customers.edit', $customer['id']) }}">Edit</a>
-                        </td> -->
-                        
-<td>
-    <a class="btn btn-primary"
-       href="{{ route('customers.show', $customer['id']) }}">
-        View
-    </a>
+        @include('partials.table-tools', ['filters' => [], 'sorts' => ['id' => __('ui.id'), 'name' => __('ui.name'), 'phone' => __('ui.phone'), 'email' => __('ui.email'), 'created_at' => __('ui.created')]])
 
-    <a class="btn btn-warning"
-       href="{{ route('customers.edit', $customer['id']) }}">
-        Edit
-    </a>
+        @if ($customers->count() === 0)
+            <div class="admin-empty-state">
+                <span class="admin-empty-icon" aria-hidden="true">
+                    <x-icon name="users" />
+                </span>
+                <h3>{{ __('ui.no_customers_found') }}</h3>
+                <p>{{ __('ui.create_customer_hint') }}</p>
+                <a class="admin-button" href="{{ route('customers.create') }}">{{ __('ui.add_customer_title') }}</a>
+            </div>
+        @else
+            <div class="admin-table-wrap" role="region" aria-label="{{ __('ui.customer_record_region') }}" tabindex="0">
+                <table class="admin-table admin-data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ __('ui.id') }}</th>
+                            <th scope="col">{{ __('ui.name') }}</th>
+                            <th scope="col">{{ __('ui.phone') }}</th>
+                            <th scope="col">{{ __('ui.email') }}</th>
+                            <th scope="col">{{ __('ui.sim_cards_label') }}</th>
+                            <th scope="col">{{ __('ui.bills') }}</th>
+                            <th class="customer-actions-column" scope="col">{{ __('ui.actions') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($customers as $customer)
+                            <tr>
+                                <td><span class="admin-record-id">#{{ $customer['id'] }}</span></td>
+                                <td><span class="admin-record-primary">{{ $customer['name'] }}</span></td>
+                                <td>{{ $customer['phone'] }}</td>
+                                <td>{{ $customer['email'] }}</td>
+                                <td>{{ number_format($customer['simcards_count']) }}</td>
+                                <td>{{ number_format($customer['billings_count']) }}</td>
+                                <td class="customer-actions-cell">
+                                    <div class="customer-actions">
+                                        <a class="admin-button admin-button-view admin-button-compact" href="{{ route('customers.show', $customer['id']) }}">{{ __('ui.view') }}</a>
+                                        <a class="admin-button admin-button-edit admin-button-compact" href="{{ route('customers.edit', $customer['id']) }}">{{ __('ui.edit') }}</a>
+                                        <form action="{{ route('customers.destroy', $customer['id']) }}" method="POST" onsubmit="return confirm(@json(__('ui.confirm_delete_customer')))">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="admin-button admin-button-delete admin-button-compact" type="submit">{{ __('ui.delete') }}</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
 
-    <form action="{{ route('customers.destroy', $customer['id']) }}"
-          method="POST"
-          style="display: inline;">
-        @csrf
-        @method('DELETE')
-
-        <button type="submit"
-                class="btn btn-danger"
-                onclick="return confirm('Are you sure you want to delete this customer?')">
-            Delete
-        </button>
-    </form>
-</td>
-
-                    </tr>
-                @empty
-                    <tr><td colspan="7">No customers found.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-        <div class="table-pagination">{{ $customers->links() }}</div>
-    </div>
-</main>
-
-<footer class="footer">AWCC Customer Management System</footer>
-</body>
-</html>
+        <div class="table-pagination admin-table-pagination">{{ $customers->links() }}</div>
+    </section>
+@endsection

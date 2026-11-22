@@ -55,7 +55,7 @@ class CustomerController extends Controller
         $customer = Customer::create($validated);
         $customer->services()->sync($serviceIds);
 
-        return redirect()->route('customers.index')->with('success', 'Customer created successfully.');
+        return redirect()->route('customers.index')->with('success', __('ui.customer_created'));
     }
 
     public function show(Customer $customer)
@@ -93,13 +93,13 @@ class CustomerController extends Controller
         $customer->update($validated);
         $customer->services()->sync($serviceIds);
 
-        return redirect()->route('customers.index')->with('success', 'Customer updated successfully.');
+        return redirect()->route('customers.index')->with('success', __('ui.customer_updated'));
     }
 
     public function destroy(Customer $customer)
     {
         $customer->delete();
 
-        return redirect()->route('customers.index')->with('success', 'Customer deleted successfully.');
+        return redirect()->route('customers.index')->with('success', __('ui.customer_deleted'));
     }
 }

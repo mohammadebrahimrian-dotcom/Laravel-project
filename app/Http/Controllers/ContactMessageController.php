@@ -9,6 +9,32 @@ use Illuminate\Validation\Rule;
 
 class ContactMessageController extends Controller
 {
+    public function storePublic(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email:rfc', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'subject' => ['required', Rule::in(['general', 'support', 'billing', 'complaint', 'suggestion'])],
+            'message' => ['required', 'string', 'max:1900'],
+        ]);
+
+        $message = $validated['message'];
+        if (filled($validated['phone'] ?? null)) {
+            $message = 'Phone: '.$validated['phone'].PHP_EOL.PHP_EOL.$message;
+        }
+
+        ContactMessage::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'subject' => $validated['subject'],
+            'message' => $message,
+            'status' => 'New',
+        ]);
+
+        return redirect()->route('contact')->with('success', __('ui.message_created'));
+    }
+
     public function index(Request $request)
     {
         $messages = TableQuery::paginate(
@@ -39,7 +65,7 @@ class ContactMessageController extends Controller
         ]);
         ContactMessage::create($validated);
 
-        return redirect()->route('contact-messages.index')->with('success', 'Message saved successfully.');
+        return redirect()->route('contact-messages.index')->with('success', __('ui.message_created'));
     }
 
     public function show(ContactMessage $contactMessage)
@@ -63,13 +89,13 @@ class ContactMessageController extends Controller
         ]);
         $contactMessage->update($validated);
 
-        return redirect()->route('contact-messages.index')->with('success', 'Message updated successfully.');
+        return redirect()->route('contact-messages.index')->with('success', __('ui.message_updated'));
     }
 
     public function destroy(ContactMessage $contactMessage)
     {
         $contactMessage->delete();
 
-        return redirect()->route('contact-messages.index')->with('success', 'Message deleted successfully.');
+        return redirect()->route('contact-messages.index')->with('success', __('ui.message_deleted'));
     }
 }

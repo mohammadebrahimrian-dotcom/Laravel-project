@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'awcc' => [
+        'billing_email_reminders' => env('AWCC_BILLING_EMAIL_REMINDERS', false),
+    ],
+
 ];

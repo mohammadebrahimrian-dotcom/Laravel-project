@@ -31,7 +31,7 @@ class FeaturesController extends Controller
     {
         Feature::create($this->validated($request));
 
-        return redirect()->route('features.index')->with('success', 'Feature created successfully.');
+        return redirect()->route('features.index')->with('success', __('ui.feature_created'));
     }
 
     public function show(Feature $feature)
@@ -48,14 +48,14 @@ class FeaturesController extends Controller
     {
         $feature->update($this->validated($request));
 
-        return redirect()->route('features.index')->with('success', 'Feature updated successfully.');
+        return redirect()->route('features.index')->with('success', __('ui.feature_updated'));
     }
 
     public function destroy(Feature $feature)
     {
         $feature->delete();
 
-        return redirect()->route('features.index')->with('success', 'Feature deleted successfully.');
+        return redirect()->route('features.index')->with('success', __('ui.feature_deleted'));
     }
 
     private function validated(Request $request): array

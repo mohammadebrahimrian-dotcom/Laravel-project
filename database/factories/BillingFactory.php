@@ -13,12 +13,15 @@ class BillingFactory extends Factory
 {
     public function definition(): array
     {
+        $requestedStatus = fake()->randomElement(Billing::STATUSES);
+        $dueDate = fake()->dateTimeBetween('-30 days', '+30 days')->format('Y-m-d');
+
         return [
             'customer_id' => Customer::factory(),
             'customer_name' => fake()->name(),
             'amount' => fake()->randomFloat(2, 10, 5000),
-            'status' => fake()->randomElement(['Pending', 'Paid', 'Overdue']),
-            'due_date' => fake()->dateTimeBetween('-30 days', '+30 days')->format('Y-m-d'),
+            'status' => Billing::resolveStatus($requestedStatus, $dueDate),
+            'due_date' => $dueDate,
         ];
     }
 }

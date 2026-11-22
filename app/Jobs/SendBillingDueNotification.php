@@ -25,8 +25,13 @@ class SendBillingDueNotification implements ShouldBeUnique, ShouldQueue
 
     public function handle(): void
     {
+        if (! config('services.awcc.billing_email_reminders')) {
+            return;
+        }
+
         $bill = Billing::with('customer')->findOrFail($this->billingId);
-        if ($bill->status !== 'Pending' || $bill->notified_at !== null) {
+        if (! in_array($bill->status, [Billing::STATUS_PENDING, Billing::STATUS_OVERDUE], true)
+            || $bill->notified_at !== null) {
             return;
         }
 

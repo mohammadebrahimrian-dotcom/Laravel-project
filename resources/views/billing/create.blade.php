@@ -1,65 +1,69 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Bill | AWCC</title>
-    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-    </div>
-</nav>
+@section('title', __('ui.create_bill').' | AWCC')
+@section('page_heading', __('ui.create_bill'))
+@section('topbar_title', __('ui.billing'))
+@section('page_description', __('ui.create_bill_description'))
 
-<main class="container">
-    <h1>Create Billing Record</h1>
-    <p class="muted">Enter the customer's billing information.</p>
+@section('breadcrumb')
+    <a href="{{ route('manage.dashboard') }}">{{ __('ui.management') }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ route('billing.index') }}">{{ __('ui.billing') }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ __('ui.create') }}</span>
+@endsection
 
-    <div class="card">
+@section('content')
+    <section class="admin-form-panel" aria-labelledby="billing-form-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="billing-form-heading">{{ __('ui.billing_information') }}</h2>
+                <p>{{ __('ui.enter_bill_fields') }}</p>
+            </div>
+        </div>
+
         <form action="{{ route('billing.store') }}" method="POST">
             @csrf
+            <div class="admin-form-grid">
+                <div class="admin-form-field">
+                    <label for="customer_id">{{ __('ui.customer') }}</label>
+                    <select id="customer_id" name="customer_id" required @error('customer_id') aria-invalid="true" @enderror>
+                        <option value="">{{ __('ui.select_customer') }}</option>
+                        @foreach ($customers as $customer)
+                            <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>{{ $customer->name }} — {{ $customer->phone }}</option>
+                        @endforeach
+                    </select>
+                    @error('customer_id')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
 
-            <div class="form-group">
-                <label for="customer_id">Customer</label>
-                <select id="customer_id" name="customer_id" required>
-                    <option value="">Select customer</option>
-                    @foreach ($customers as $customer)
-                        <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>{{ $customer->name }} — {{ $customer->phone }}</option>
-                    @endforeach
-                </select>
+                <div class="admin-form-field">
+                    <label for="amount">{{ __('ui.amount_afn') }}</label>
+                    <input id="amount" type="number" name="amount" min="0" step="0.01" value="{{ old('amount') }}" required @error('amount') aria-invalid="true" @enderror>
+                    @error('amount')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="due_date">{{ __('ui.payment_due_date') }} <span class="admin-field-optional">{{ __('ui.optional') }}</span></label>
+                    <input id="due_date" type="date" name="due_date" value="{{ old('due_date') }}" @error('due_date') aria-invalid="true" @enderror>
+                    @error('due_date')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="status">{{ __('ui.payment_status') }}</label>
+                    <select id="status" name="status" required @error('status') aria-invalid="true" @enderror>
+                        @foreach ($statuses as $status)
+                            <option value="{{ $status }}" @selected(old('status', \App\Models\Billing::STATUS_PENDING) === $status)>{{ __('ui.'.strtolower($status)) }}</option>
+                        @endforeach
+                    </select>
+                    <small class="admin-form-help">{{ __('ui.overdue_auto') }}</small>
+                    @error('status')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="due_date">Payment due date (optional)</label>
-                <input id="due_date" type="date" name="due_date" value="{{ old('due_date') }}">
+            <div class="admin-form-actions">
+                <button class="admin-button" type="submit">{{ __('ui.save_bill') }}</button>
+                <a class="admin-button admin-button-cancel" href="{{ route('billing.index') }}">{{ __('ui.cancel') }}</a>
             </div>
-
-            <div class="form-group">
-                <label for="amount">Amount (AFN)</label>
-                <input id="amount" type="number" name="amount" min="0" step="0.01" placeholder="Enter amount" required>
-            </div>
-
-            <div class="form-group">
-                <label for="status">Payment Status</label>
-                <select id="status" name="status" required>
-                    <option value="">Select payment status</option>
-                    <option value="Paid">Paid</option>
-                    <option value="Pending">Pending</option>
-                </select>
-            </div>
-
-            <button class="btn btn-success" type="submit">Save Bill</button>
-            <a class="btn btn-secondary" href="{{ route('billing.index') }}">Cancel</a>
         </form>
-    </div>
-</main>
-
-<footer class="footer">AWCC Billing Management System</footer>
-</body>
-</html>
+    </section>
+@endsection

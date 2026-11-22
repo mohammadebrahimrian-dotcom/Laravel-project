@@ -1,31 +1,27 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Details | AWCC</title>
+@section('title', __('ui.service_details').' | AWCC')
+@section('topbar_title', __('ui.service_details'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<main class="container">
-    <h1>Service Details</h1>
+@endpush
+
+@section('content')
+<h1>{{ __('ui.service_details') }}</h1>
 
     <div class="card">
-        <p><strong>ID:</strong> {{ $service['id'] }}</p>
-        <p><strong>Name:</strong> {{ $service['name'] }}</p>
-        <p><strong>Description:</strong> {{ $service['description'] }}</p>
-        <p><strong>Price:</strong> {{ number_format($service['price'], 2) }} AFN</p>
-        <p><strong>Status:</strong> {{ $service['status'] }}</p>
+        <p><strong>{{ __('ui.id') }}:</strong> {{ $service['id'] }}</p>
+        <p><strong>{{ __('ui.name') }}:</strong> {{ $service['name'] }}</p>
+        <p><strong>{{ __('ui.description') }}:</strong> {{ $service['description'] }}</p>
+        <p><strong>{{ __('ui.price') }}:</strong> {{ number_format($service['price'], 2) }} AFN</p>
+        <p><strong>{{ __('ui.status') }}:</strong> {{ __('ui.status_'.strtolower($service['status'])) }}</p>
 
-        <a class="btn btn-warning"
-           href="{{ route('services.edit', $service['id']) }}">Edit</a>
+        <a class="admin-button admin-button-edit"
+           href="{{ route('services.edit', $service['id']) }}">{{ __('ui.edit') }}</a>
 
-        <a class="btn btn-primary"
-           href="{{ route('services.index') }}">Back to Services</a>
+        <a class="admin-button admin-button-cancel"
+           href="{{ route('services.index') }}">{{ __('ui.back_to') }} {{ __('ui.services') }}</a>
     </div>
-    <h3>Subscribed customers</h3>
-    <ul>@forelse ($service->customers as $customer)<li>{{ $customer->name }} ({{ $customer->phone }})</li>@empty<li>No customers subscribed.</li>@endforelse</ul>
-</main>
-</body>
-</html>
+    <h3>{{ __('ui.subscribed_customers') }}</h3>
+    <ul>@forelse ($service->customers as $customer)<li>{{ $customer->name }} ({{ $customer->phone }})</li>@empty<li>{{ __('ui.no_customers_subscribed') }}</li>@endforelse</ul>
+@endsection

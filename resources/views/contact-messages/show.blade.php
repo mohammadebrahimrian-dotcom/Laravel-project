@@ -1,35 +1,31 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Message Details | AWCC</title>
+@section('title', __('ui.contact_message_details').' | AWCC')
+@section('topbar_title', __('ui.contact_message_details'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<main class="container">
-    <h1>Contact Message Details</h1>
+@endpush
+
+@section('content')
+<h1>{{ __('ui.contact_message_details') }}</h1>
 
     <div class="card">
-        <p><strong>ID:</strong> {{ $message['id'] }}</p>
-        <p><strong>Name:</strong> {{ $message['name'] }}</p>
-        <p><strong>Email:</strong> {{ $message['email'] }}</p>
-        <p><strong>Subject:</strong> {{ $message['subject'] }}</p>
-        <p><strong>Message:</strong></p>
+        <p><strong>{{ __('ui.id') }}:</strong> {{ $message['id'] }}</p>
+        <p><strong>{{ __('ui.name') }}:</strong> {{ $message['name'] }}</p>
+        <p><strong>{{ __('ui.email') }}:</strong> {{ $message['email'] }}</p>
+        <p><strong>{{ __('ui.subject') }}:</strong> {{ $message['subject'] }}</p>
+        <p><strong>{{ __('ui.message') }}:</strong></p>
         <p>{{ $message['message'] }}</p>
-        <p><strong>Status:</strong> {{ $message['status'] }}</p>
+        <p><strong>{{ __('ui.status') }}:</strong> {{ __('ui.'.strtolower($message['status'])) }}</p>
 
-        <a class="btn btn-warning"
+        <a class="admin-button admin-button-edit"
            href="{{ route('contact-messages.edit', $message['id']) }}">
-            Edit
+            {{ __('ui.edit') }}
         </a>
 
-        <a class="btn btn-primary"
+        <a class="admin-button admin-button-cancel"
            href="{{ route('contact-messages.index') }}">
-            Back to Messages
+            {{ __('ui.back_to_messages') }}
         </a>
     </div>
-</main>
-</body>
-</html>
+@endsection

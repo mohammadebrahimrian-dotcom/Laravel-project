@@ -1,60 +1,42 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bill Details | AWCC</title>
-    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-    </div>
-</nav>
+@section('title', __('ui.bill_details').' | AWCC')
+@section('page_heading', __('ui.bill_details'))
+@section('topbar_title', __('ui.billing'))
+@section('page_description', __('ui.billing_details_description'))
 
-<main class="container">
-    <h1>Billing Details</h1>
-    <p class="muted">Information for the selected billing record.</p>
+@section('breadcrumb')
+    <a href="{{ route('manage.dashboard') }}">{{ __('ui.management') }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ route('billing.index') }}">{{ __('ui.billing') }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ __('ui.details') }}</span>
+@endsection
 
-    <div class="card">
-        <div class="details">
-            <div class="detail-item">
-                <strong>Bill ID</strong>
-                {{ $bill['id'] }}
+@section('content')
+    <section class="admin-panel" aria-labelledby="billing-details-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="billing-details-heading">{{ __('ui.billing_information') }}</h2>
+                <p>{{ __('ui.billing_record_number', ['id' => $bill['id']]) }}</p>
             </div>
-            <div class="detail-item">
-                <strong>Customer Name</strong>
-                {{ $bill['customer_name'] }}
-            </div>
-            <div class="detail-item">
-                <strong>Amount</strong>
-                {{ number_format($bill['amount'], 2) }} AFN
-            </div>
-            <div class="detail-item">
-                <strong>Payment Status</strong>
-                <span class="badge">{{ $bill['status'] }}</span>
-            </div>
-            <div class="detail-item">
-                <strong>Due Date</strong>
-                {{ $bill->due_date?->format('Y-m-d') ?? 'Not scheduled' }}
-            </div>
-            <div class="detail-item">
-                <strong>Reminder sent</strong>
-                {{ $bill->notified_at?->format('Y-m-d H:i') ?? 'No' }}
-            </div>
+            <a class="admin-button admin-button-edit" href="{{ route('billing.edit', $bill['id']) }}">{{ __('ui.edit_bill') }}</a>
         </div>
 
-        <br>
-        <a class="btn btn-warning" href="{{ route('billing.edit', $bill['id']) }}">Edit Bill</a>
-        <a class="btn btn-secondary" href="{{ route('billing.index') }}">Back to Billing</a>
-    </div>
-</main>
+        <dl class="admin-detail-grid">
+            <div class="admin-detail-card"><dt>{{ __('ui.bill_id') }}</dt><dd>#{{ $bill['id'] }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.customer') }}</dt><dd>{{ $bill['customer_name'] }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.amount') }}</dt><dd class="admin-currency-value">{{ number_format((float) $bill['amount'], 2) }} AFN</dd></div>
+            <div class="admin-detail-card">
+                <dt>{{ __('ui.payment_status') }}</dt>
+                <dd><span class="admin-status-badge admin-status-{{ strtolower($bill['status']) }}">{{ __('ui.'.strtolower($bill['status'])) }}</span></dd>
+            </div>
+            <div class="admin-detail-card"><dt>{{ __('ui.due_date') }}</dt><dd dir="ltr">{{ $bill->due_date?->format('Y-m-d') ?? __('ui.not_scheduled_value') }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.reminder_sent') }}</dt><dd>{{ $bill->notified_at?->format('Y-m-d H:i') ?? __('ui.no') }}</dd></div>
+        </dl>
+    </section>
 
-<footer class="footer">AWCC Billing Management System</footer>
-</body>
-</html>
+    <div class="admin-form-actions admin-detail-actions">
+        <a class="admin-button admin-button-cancel" href="{{ route('billing.index') }}">{{ __('ui.back_to_billing') }}</a>
+    </div>
+@endsection

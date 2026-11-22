@@ -1,0 +1,400 @@
+.awcc-admin .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.awcc-admin .report-pdf-notice {
+    flex: 1 1 100%;
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.awcc-admin .report-pdf-pending:disabled {
+    border-color: #e3eaf2;
+    background: #eef2f6;
+    color: #627d98;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.awcc-admin .report-filter-panel {
+    margin-bottom: 20px;
+}
+
+.awcc-admin .report-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 14px;
+}
+
+.awcc-admin .report-filters .admin-form-field {
+    min-width: 0;
+}
+
+.awcc-admin .report-filter-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.awcc-admin .report-output {
+    min-width: 0;
+    padding: clamp(18px, 2.5vw, 30px);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius);
+    background: #ffffff;
+    box-shadow: var(--admin-shadow);
+    color: #243b53;
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.awcc-admin .report-print-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #0866c6;
+}
+
+.awcc-admin .report-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #102a43;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.awcc-admin .report-print-title h2 {
+    margin: 0;
+    color: #102a43;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.awcc-admin .report-print-title p {
+    margin: 4px 0 0;
+    color: #627d98;
+    font-size: 12px;
+}
+
+.awcc-admin .report-generated-at {
+    margin: 0;
+    color: #627d98;
+    font-size: 11px;
+    text-align: right;
+}
+
+.awcc-admin .report-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 26px;
+}
+
+.awcc-admin .report-summary-card {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    padding: 15px 16px;
+    border: 1px solid #e3eaf2;
+    border-left: 4px solid #0866c6;
+    border-radius: 10px;
+    background: #f7faff;
+}
+
+.awcc-admin .report-summary-card > span {
+    color: #627d98;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.awcc-admin .report-summary-card > strong {
+    color: #102a43;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.awcc-admin .report-summary-card > small {
+    color: #627d98;
+    font-size: 11px;
+}
+
+.awcc-admin .report-summary-card.is-paid,
+.awcc-admin .report-summary-card.is-collected {
+    border-left-color: #16a36a;
+}
+
+.awcc-admin .report-summary-card.is-pending {
+    border-left-color: #0878d1;
+}
+
+.awcc-admin .report-summary-card.is-overdue {
+    border-left-color: #d64545;
+}
+
+.awcc-admin .report-summary-card.is-outstanding {
+    border-left-color: #102a43;
+}
+
+.awcc-admin .report-table-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.awcc-admin .report-table-heading h3 {
+    margin: 0;
+    color: #102a43;
+    font-size: 17px;
+}
+
+.awcc-admin .report-table-heading p,
+.awcc-admin .report-currency-note {
+    margin: 3px 0 0;
+    color: #627d98;
+    font-size: 12px;
+}
+
+.awcc-admin .report-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.awcc-admin .report-table {
+    min-width: 820px;
+    font-variant-numeric: tabular-nums;
+}
+
+.awcc-admin .report-table td,
+.awcc-admin .report-table th {
+    vertical-align: middle;
+}
+
+.awcc-admin .report-table td[dir="auto"] {
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+.awcc-admin .report-table tfoot th,
+.awcc-admin .report-table tfoot td {
+    border-top: 2px solid #cbd7e3;
+    background: #f4f7fb;
+    color: #102a43;
+    font-weight: 750;
+}
+
+.awcc-admin .report-print-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid #e3eaf2;
+    color: #627d98;
+    font-size: 10px;
+}
+
+@media (max-width: 900px) {
+    .awcc-admin .report-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .awcc-admin .report-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .awcc-admin .report-actions .admin-button {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .awcc-admin .report-filters,
+    .awcc-admin .report-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .awcc-admin .report-filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .awcc-admin .report-print-heading {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 10px;
+    }
+
+    .awcc-admin .report-generated-at {
+        text-align: left;
+    }
+}
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+
+    @bottom-left {
+        color: #334155;
+        content: "AWCC Management | Billing Report";
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        font-size: 8pt;
+    }
+
+    @bottom-right {
+        color: #334155;
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        font-size: 8pt;
+    }
+}
+
+@media print {
+    html,
+    body.awcc-admin {
+        min-width: 0 !important;
+        min-height: 0 !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+    }
+
+    .awcc-admin .admin-sidebar,
+    .awcc-admin .admin-topbar,
+    .awcc-admin .admin-footer,
+    .awcc-admin .admin-page-heading,
+    .awcc-admin .admin-toast-region,
+    .awcc-admin .admin-sidebar-backdrop,
+    .awcc-admin .report-actions,
+    .awcc-admin .report-filter-panel {
+        display: none !important;
+    }
+
+    .awcc-admin .management-shell,
+    .awcc-admin .management-main,
+    .awcc-admin .admin-content {
+        display: block !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+    }
+
+    .awcc-admin .report-output {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .awcc-admin .report-print-heading {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        padding-bottom: 8mm;
+        border-bottom: 2px solid #0866c6;
+    }
+
+    .awcc-admin .report-print-title h2 {
+        font-size: 18pt;
+    }
+
+    .awcc-admin .report-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3mm;
+        margin: 5mm 0 7mm;
+    }
+
+    .awcc-admin .report-summary-card {
+        padding: 3mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .awcc-admin .report-summary-card > strong {
+        font-size: 13pt;
+    }
+
+    .awcc-admin .report-table-heading {
+        margin-bottom: 2mm;
+    }
+
+    .awcc-admin .report-table-wrap {
+        overflow: visible !important;
+    }
+
+    .awcc-admin .report-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 8pt;
+    }
+
+    .awcc-admin .report-table thead {
+        display: table-header-group;
+    }
+
+    .awcc-admin .report-table tfoot {
+        display: table-row-group;
+    }
+
+    .awcc-admin .report-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .awcc-admin .report-table th,
+    .awcc-admin .report-table td {
+        padding: 2mm 1.5mm;
+        border: 1px solid #cbd5e1;
+        background: #ffffff !important;
+        color: #111827 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .awcc-admin .report-table th:nth-child(1) { width: 10%; }
+    .awcc-admin .report-table th:nth-child(2) { width: 22%; }
+    .awcc-admin .report-table th:nth-child(3) { width: 14%; }
+    .awcc-admin .report-table th:nth-child(4) { width: 14%; }
+    .awcc-admin .report-table th:nth-child(5) { width: 13%; }
+    .awcc-admin .report-table th:nth-child(6) { width: 13%; }
+    .awcc-admin .report-table th:nth-child(7) { width: 14%; }
+
+    .awcc-admin .report-table .admin-status-badge {
+        padding: 0;
+        border: 0;
+        background: transparent !important;
+        color: #111827 !important;
+        font-size: inherit;
+    }
+
+    .awcc-admin .report-print-footer {
+        margin-top: 5mm;
+        padding-top: 2mm;
+        border-top: 1px solid #cbd5e1;
+        color: #334155 !important;
+    }
+}

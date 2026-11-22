@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use App\Models\Service;
 use App\Models\Simcard;
 use App\Support\TableQuery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 
 class SimcardController extends Controller
@@ -41,14 +43,28 @@ class SimcardController extends Controller
         ]);
         Simcard::create($validated);
 
-        return redirect()->route('simcards.index')->with('success', 'SIM card created successfully.');
+        return redirect()->route('simcards.index')->with('success', __('ui.simcard_created'));
     }
 
     public function show(Simcard $simcard)
     {
         $simcard->load('customer');
 
-        return view('simcards.show', compact('simcard'));
+        $lifecycleAvailable = Schema::hasColumns('simcards', [
+            'last_activity_at',
+            'automatic_inactivation_exempt',
+        ]) && Schema::hasTable('service_simcard');
+        $availableServices = collect();
+        if ($lifecycleAvailable) {
+            $simcard->load('services');
+            $availableServices = Service::query()
+                ->where('status', 'Active')
+                ->whereDoesntHave('simcards', fn ($query) => $query->whereKey($simcard->id))
+                ->orderBy('name')
+                ->get();
+        }
+
+        return view('simcards.show', compact('simcard', 'lifecycleAvailable', 'availableServices'));
     }
 
     public function edit(Simcard $simcard)
@@ -68,13 +84,13 @@ class SimcardController extends Controller
         ]);
         $simcard->update($validated);
 
-        return redirect()->route('simcards.index')->with('success', 'SIM card updated successfully.');
+        return redirect()->route('simcards.index')->with('success', __('ui.simcard_updated'));
     }
 
     public function destroy(Simcard $simcard)
     {
         $simcard->delete();
 
-        return redirect()->route('simcards.index')->with('success', 'SIM card deleted successfully.');
+        return redirect()->route('simcards.index')->with('success', __('ui.simcard_deleted'));
     }
 }

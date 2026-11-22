@@ -1,32 +1,19 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Messages | AWCC</title>
+@section('title', __('ui.contact_messages').' | AWCC')
+@section('topbar_title', __('ui.contact_messages'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-        <a href="{{ route('services.index') }}">Services</a>
-        <a href="{{ route('contact-messages.index') }}">Contact Messages</a>
-    </div>
-</nav>
+@endpush
 
-<main class="container">
-    <div class="page-heading">
+@section('content')
+<div class="page-heading">
         <div>
-            <h1>Contact Messages</h1>
-            <p class="muted">View and manage customer messages.</p>
+            <h1>{{ __('ui.contact_messages') }}</h1>
+            <p class="muted">{{ __('ui.contact_messages_description') }}</p>
         </div>
-        <a class="btn btn-primary" href="{{ route('contact-messages.create') }}">
-            + Add Message
+        <a class="admin-button" href="{{ route('contact-messages.create') }}">
+            + {{ __('ui.add_message') }}
         </a>
     </div>
 
@@ -35,16 +22,17 @@
     @endif
 
     <div class="card">
-        @include('partials.table-tools', ['filters' => ['status' => ['New', 'Read', 'Replied']], 'sorts' => ['id' => 'ID', 'name' => 'Name', 'email' => 'Email', 'subject' => 'Subject', 'status' => 'Status', 'created_at' => 'Created']])
+        @include('partials.table-tools', ['filters' => ['status' => ['New', 'Read', 'Replied']], 'sorts' => ['id' => __('ui.id'), 'name' => __('ui.name'), 'email' => __('ui.email'), 'subject' => __('ui.subject'), 'status' => __('ui.status'), 'created_at' => __('ui.created')]])
+        <div class="admin-table-wrap" role="region" aria-label="{{ __('ui.contact_messages_region') }}" tabindex="0">
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Subject</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>{{ __('ui.id') }}</th>
+                    <th>{{ __('ui.name') }}</th>
+                    <th>{{ __('ui.email') }}</th>
+                    <th>{{ __('ui.subject') }}</th>
+                    <th>{{ __('ui.status') }}</th>
+                    <th class="admin-actions-column">{{ __('ui.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -54,16 +42,17 @@
                         <td>{{ $message['name'] }}</td>
                         <td>{{ $message['email'] }}</td>
                         <td>{{ $message['subject'] }}</td>
-                        <td>{{ $message['status'] }}</td>
-                        <td>
-                            <a class="btn btn-primary"
+                        <td>{{ __('ui.'.strtolower($message['status'])) }}</td>
+                        <td class="admin-actions-cell">
+                            <div class="admin-row-actions">
+                            <a class="admin-button admin-button-view admin-button-compact"
                                href="{{ route('contact-messages.show', $message['id']) }}">
-                                View
+                                {{ __('ui.view') }}
                             </a>
 
-                            <a class="btn btn-warning"
+                            <a class="admin-button admin-button-edit admin-button-compact"
                                href="{{ route('contact-messages.edit', $message['id']) }}">
-                                Edit
+                                {{ __('ui.edit') }}
                             </a>
 
                             <form action="{{ route('contact-messages.destroy', $message['id']) }}"
@@ -72,25 +61,23 @@
                                 @csrf
                                 @method('DELETE')
 
-                                <button class="btn btn-danger"
+                                <button class="admin-button admin-button-delete admin-button-compact"
                                         type="submit"
-                                        onclick="return confirm('Delete this message?')">
-                                    Delete
+                                        onclick="return confirm(@json(__('ui.confirm_delete_message')))">
+                                    {{ __('ui.delete') }}
                                 </button>
                             </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">No contact messages found.</td>
+                        <td colspan="6">{{ __('ui.no_contact_messages_found') }}</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
-        <div class="table-pagination">{{ $messages->links() }}</div>
+        </div>
+        <div class="table-pagination compact-pagination">{{ $messages->links() }}</div>
     </div>
-</main>
-
-<footer class="footer">AWCC Contact Management</footer>
-</body>
-</html>
+@endsection

@@ -128,24 +128,33 @@ class DatabaseSeeder extends Seeder
 
         foreach ($read('billings') as $record) {
             $customer = Customer::where('name', $record['customer'])->first();
+            $dueDate = $record['due_date'] ?? null;
             Billing::firstOrCreate(
                 ['id' => $record['id']],
                 [
                     'customer_id' => $customer?->id,
                     'customer_name' => $record['customer'],
                     'amount' => $record['amount'],
-                    'status' => $record['status'],
+                    'status' => Billing::resolveStatus($record['status'], $dueDate),
+                    'due_date' => $dueDate,
                 ],
             );
         }
 
         $billingsToCreate = max(0, $minimumRecordsPerEntity - Billing::count());
-        $billingStatuses = ['Pending', 'Paid', 'Overdue'];
+        $billingStatuses = [
+            Billing::STATUS_PENDING,
+            Billing::STATUS_PAID,
+            Billing::STATUS_OVERDUE,
+        ];
         for ($index = 0; $index < $billingsToCreate; $index++) {
             $customer = $customers->random();
+            $requestedStatus = $billingStatuses[$index % count($billingStatuses)];
+            $dueDate = fake()->dateTimeBetween('-30 days', '+30 days')->format('Y-m-d');
             Billing::factory()->for($customer)->create([
                 'customer_name' => $customer->name,
-                'status' => $billingStatuses[$index % count($billingStatuses)],
+                'status' => Billing::resolveStatus($requestedStatus, $dueDate),
+                'due_date' => $dueDate,
             ]);
         }
 

@@ -1,31 +1,19 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services | AWCC</title>
+@section('title', __('ui.services').' | AWCC')
+@section('topbar_title', __('ui.services'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-        <a href="{{ route('services.index') }}">Services</a>
-    </div>
-</nav>
+@endpush
 
-<main class="container">
-    <div class="page-heading">
+@section('content')
+<div class="page-heading">
         <div>
-            <h1>AWCC Services</h1>
-            <p class="muted">View and manage services.</p>
+            <h1>{{ __('ui.service_page_title') }}</h1>
+            <p class="muted">{{ __('ui.service_description') }}</p>
         </div>
-        <a class="btn btn-primary" href="{{ route('services.create') }}">
-            + Add Service
+        <a class="admin-button" href="{{ route('services.create') }}">
+            + {{ __('ui.add_service') }}
         </a>
     </div>
 
@@ -34,16 +22,17 @@
     @endif
 
     <div class="card">
-        @include('partials.table-tools', ['filters' => ['status' => ['Active', 'Inactive']], 'sorts' => ['id' => 'ID', 'name' => 'Name', 'price' => 'Price', 'status' => 'Status', 'created_at' => 'Created']])
+        @include('partials.table-tools', ['filters' => ['status' => ['Active', 'Inactive']], 'sorts' => ['id' => __('ui.id'), 'name' => __('ui.name'), 'price' => __('ui.price'), 'status' => __('ui.status'), 'created_at' => __('ui.created')]])
+        <div class="admin-table-wrap" role="region" aria-label="{{ __('ui.service_record_region') }}" tabindex="0">
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Price (AFN)</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>{{ __('ui.id') }}</th>
+                    <th>{{ __('ui.name') }}</th>
+                    <th>{{ __('ui.description') }}</th>
+                    <th>{{ __('ui.price_afn') }}</th>
+                    <th>{{ __('ui.status') }}</th>
+                    <th class="admin-actions-column">{{ __('ui.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -53,16 +42,17 @@
                         <td>{{ $service['name'] }}</td>
                         <td>{{ $service['description'] }}</td>
                         <td>{{ number_format($service['price'], 2) }}</td>
-                        <td>{{ $service['status'] }}</td>
-                        <td>
-                            <a class="btn btn-primary"
+                        <td>{{ __('ui.status_'.strtolower($service['status'])) }}</td>
+                        <td class="admin-actions-cell">
+                            <div class="admin-row-actions">
+                            <a class="admin-button admin-button-view admin-button-compact"
                                href="{{ route('services.show', $service['id']) }}">
-                                View
+                                {{ __('ui.view') }}
                             </a>
 
-                            <a class="btn btn-warning"
+                            <a class="admin-button admin-button-edit admin-button-compact"
                                href="{{ route('services.edit', $service['id']) }}">
-                                Edit
+                                {{ __('ui.edit') }}
                             </a>
 
                             <form action="{{ route('services.destroy', $service['id']) }}"
@@ -71,25 +61,23 @@
                                 @csrf
                                 @method('DELETE')
 
-                                <button class="btn btn-danger"
+                                <button class="admin-button admin-button-delete admin-button-compact"
                                         type="submit"
-                                        onclick="return confirm('Delete this service?')">
-                                    Delete
+                                        onclick="return confirm(@json(__('ui.confirm_delete_service')))">
+                                    {{ __('ui.delete') }}
                                 </button>
                             </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">No services found.</td>
+                        <td colspan="6">{{ __('ui.service_empty') }}</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
-        <div class="table-pagination">{{ $services->links() }}</div>
+        </div>
+        <div class="table-pagination services-pagination">{{ $services->links() }}</div>
     </div>
-</main>
-
-<footer class="footer">AWCC Services Management</footer>
-</body>
-</html>
+@endsection

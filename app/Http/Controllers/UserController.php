@@ -44,7 +44,7 @@ class UserController extends Controller
         ]);
         User::create($validated);
 
-        return redirect()->route('users.index')->with('success', 'User created successfully.');
+        return redirect()->route('users.index')->with('success', __('ui.user_created'));
     }
 
     public function show(User $user)
@@ -79,7 +79,7 @@ class UserController extends Controller
         }
         $user->update($validated);
 
-        return redirect()->route('users.index')->with('success', 'User updated successfully.');
+        return redirect()->route('users.index')->with('success', __('ui.user_updated'));
     }
 
     public function destroy(User $user)
@@ -87,6 +87,6 @@ class UserController extends Controller
         abort_if($user->is(auth()->user()), 403, 'You cannot delete your own account.');
         $user->delete();
 
-        return redirect()->route('users.index')->with('success', 'User deleted successfully.');
+        return redirect()->route('users.index')->with('success', __('ui.user_deleted'));
     }
 }

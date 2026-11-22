@@ -1,49 +1,72 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Details | AWCC</title>
-    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-    </div>
-</nav>
+@section('title', __('ui.customer_details').' | AWCC')
+@section('page_heading', __('ui.customer_details'))
+@section('topbar_title', __('ui.customers'))
+@section('page_description', __('ui.customer_details_description'))
 
-<main class="container">
-    <h1>Customer Details</h1>
-    <p class="muted">Information for the selected customer.</p>
+@section('breadcrumb')
+    <a href="{{ route('manage.dashboard') }}">{{ __('ui.management') }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ route('customers.index') }}">{{ __('ui.customers') }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ __('ui.details') }}</span>
+@endsection
 
-    <div class="card">
-        <div class="details">
-            <div class="detail-item"><strong>Customer ID</strong>{{ $customer['id'] }}</div>
-            <div class="detail-item"><strong>Full Name</strong>{{ $customer['name'] }}</div>
-            <div class="detail-item"><strong>Phone Number</strong>{{ $customer['phone'] }}</div>
-            <div class="detail-item"><strong>Email Address</strong>{{ $customer['email'] }}</div>
+@section('content')
+    <section class="admin-panel" aria-labelledby="customer-profile-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="customer-profile-heading">{{ __('ui.profile_information') }}</h2>
+                <p>{{ __('ui.customer_record_number', ['id' => $customer['id']]) }}</p>
+            </div>
+            <a class="admin-button admin-button-edit" href="{{ route('customers.edit', $customer['id']) }}">{{ __('ui.edit_customer') }}</a>
         </div>
+        <dl class="admin-detail-grid">
+            <div class="admin-detail-card"><dt>{{ __('ui.customer_id') }}</dt><dd>{{ $customer['id'] }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.full_name') }}</dt><dd>{{ $customer['name'] }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.phone_number') }}</dt><dd dir="ltr">{{ $customer['phone'] }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.email_address') }}</dt><dd dir="ltr">{{ $customer['email'] }}</dd></div>
+            <div class="admin-detail-card"><dt>{{ __('ui.linked_account') }}</dt><dd dir="ltr">{{ $customer->user?->email ?? __('ui.no_awcc_account') }}</dd></div>
+        </dl>
+    </section>
 
-        <br>
-        <h3>Linked account</h3>
-        <p>{{ $customer->user?->email ?? 'No AWCC user account linked' }}</p>
-        <h3>SIM cards</h3>
-        <ul>@forelse ($customer->simcards as $simcard)<li>{{ $simcard->number }} — {{ $simcard->type }} ({{ $simcard->status }})</li>@empty<li>No SIM cards linked.</li>@endforelse</ul>
-        <h3>Billing records</h3>
-        <ul>@forelse ($customer->billings as $bill)<li>{{ number_format((float) $bill->amount, 2) }} AFN — {{ $bill->status }}</li>@empty<li>No billing records linked.</li>@endforelse</ul>
-        <h3>Subscribed services</h3>
-        <ul>@forelse ($customer->services as $service)<li>{{ $service->name }}</li>@empty<li>No services subscribed.</li>@endforelse</ul>
-        <br>
-        <a class="btn btn-warning" href="{{ route('customers.edit', $customer['id']) }}">Edit Customer</a>
-        <a class="btn btn-secondary" href="{{ route('customers.index') }}">Back to Customers</a>
+    <div class="admin-related-grid">
+        <section class="admin-panel" aria-labelledby="customer-simcards-heading">
+            <div class="admin-panel-heading"><div><h2 id="customer-simcards-heading">{{ __('ui.sim_cards_label') }}</h2><p>{{ $customer->simcards->count() }} {{ __('ui.linked_records') }}</p></div></div>
+            @forelse ($customer->simcards as $simcard)
+                <div class="admin-related-row">
+                    <span><strong>{{ $simcard->number }}</strong><small>{{ $simcard->type }}</small></span>
+                    <span class="admin-status-badge {{ $simcard->status === 'Active' ? 'admin-status-active' : 'admin-status-inactive' }}">{{ __('ui.status_'.strtolower($simcard->status)) }}</span>
+                </div>
+            @empty
+                <p class="admin-empty-inline">{{ __('ui.no_simcards_linked') }}</p>
+            @endforelse
+        </section>
+
+        <section class="admin-panel" aria-labelledby="customer-billings-heading">
+            <div class="admin-panel-heading"><div><h2 id="customer-billings-heading">{{ __('ui.billing_records') }}</h2><p>{{ $customer->billings->count() }} {{ __('ui.linked_records') }}</p></div></div>
+            @forelse ($customer->billings as $bill)
+                <div class="admin-related-row">
+                    <span><strong>{{ number_format((float) $bill->amount, 2) }} AFN</strong><small>{{ __('ui.billing_record_number', ['id' => $bill->id]) }}</small></span>
+                    <span class="admin-status-badge admin-status-{{ strtolower($bill->status) }}">{{ __('ui.'.strtolower($bill->status)) }}</span>
+                </div>
+            @empty
+                <p class="admin-empty-inline">{{ __('ui.no_billing_records_linked') }}</p>
+            @endforelse
+        </section>
+
+        <section class="admin-panel" aria-labelledby="customer-services-heading">
+            <div class="admin-panel-heading"><div><h2 id="customer-services-heading">{{ __('ui.subscribed_services') }}</h2><p>{{ $customer->services->count() }} {{ __('ui.linked_records') }}</p></div></div>
+            @forelse ($customer->services as $service)
+                <div class="admin-related-row"><span><strong>{{ $service->name }}</strong></span></div>
+            @empty
+                <p class="admin-empty-inline">{{ __('ui.no_services_subscribed') }}</p>
+            @endforelse
+        </section>
     </div>
-</main>
 
-<footer class="footer">AWCC Customer Management System</footer>
-</body>
-</html>
+    <div class="admin-form-actions admin-detail-actions">
+        <a class="admin-button admin-button-cancel" href="{{ route('customers.index') }}">{{ __('ui.back_to_customers') }}</a>
+    </div>
+@endsection

@@ -1,106 +1,78 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Customer | AWCC</title>
-    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-    </div>
-</nav>
+@section('title', __('ui.add_customer_title').' | AWCC')
+@section('page_heading', __('ui.add_customer_title'))
+@section('topbar_title', __('ui.customers'))
+@section('page_description', __('ui.create_customer_description'))
 
-<main class="container">
-    <h1>Add Customer</h1>
-    <p class="muted">Enter the customer's information.</p>
+@section('breadcrumb')
+    <a href="{{ route('manage.dashboard') }}">{{ __('ui.management') }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ route('customers.index') }}">{{ __('ui.customers') }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ __('ui.add') }}</span>
+@endsection
 
-    <div class="card">
-       
-<form action="{{ route('customers.store') }}" method="POST">
-    @csrf
-
-    @if ($errors->any())
-        <div class="card">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li style="color: red;">{{ $error }}</li>
-                @endforeach
-            </ul>
+@section('content')
+    <section class="admin-form-panel" aria-labelledby="customer-form-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="customer-form-heading">{{ __('ui.customer_information') }}</h2>
+                <p>{{ __('ui.create_customer_form_help') }}</p>
+            </div>
         </div>
-    @endif
 
-    <div class="form-group">
-        <label for="name">Customer Name</label>
-        <input
-            id="name"
-            type="text"
-            name="name"
-            placeholder="Enter full name"
-            value="{{ old('name') }}"
-            required
-        >
-    </div>
+        <form action="{{ route('customers.store') }}" method="POST">
+            @csrf
 
-    <div class="form-group">
-        <label for="phone">Phone Number</label>
-        <input
-            id="phone"
-            type="tel"
-            name="phone"
-            placeholder="Enter phone number"
-            value="{{ old('phone') }}"
-            required
-        >
-    </div>
+            <div class="admin-form-grid">
+                <div class="admin-form-field">
+                    <label for="name">{{ __('ui.customer_name') }}</label>
+                    <input id="name" type="text" name="name" value="{{ old('name') }}" autocomplete="name" required @error('name') aria-invalid="true" @enderror>
+                    @error('name')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
 
-    <div class="form-group">
-        <label for="email">Email Address</label>
-        <input
-            id="email"
-            type="email"
-            name="email"
-            placeholder="Enter email address"
-            value="{{ old('email') }}"
-            required
-        >
-    </div>
+                <div class="admin-form-field">
+                    <label for="phone">{{ __('ui.phone_number') }}</label>
+                    <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" required @error('phone') aria-invalid="true" @enderror>
+                    @error('phone')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
 
-    <div class="form-group">
-        <label for="user_id">Linked account (optional)</label>
-        <select id="user_id" name="user_id">
-            <option value="">No account linked</option>
-            @foreach ($users as $user)
-                <option value="{{ $user->id }}" @selected(old('user_id') == $user->id)>{{ $user->name }} ({{ $user->email }})</option>
-            @endforeach
-        </select>
-    </div>
+                <div class="admin-form-field">
+                    <label for="email">{{ __('ui.email_address') }}</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" autocomplete="email" required @error('email') aria-invalid="true" @enderror>
+                    @error('email')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
 
-    <fieldset class="relationship-list">
-        <legend>Subscribed services</legend>
-        @foreach ($services as $service)
-            <label><input type="checkbox" name="service_ids[]" value="{{ $service->id }}" @checked(in_array($service->id, old('service_ids', [])))> {{ $service->name }}</label>
-        @endforeach
-    </fieldset>
+                <div class="admin-form-field">
+                    <label for="user_id">{{ __('ui.linked_account') }} <span class="admin-field-optional">{{ __('ui.optional') }}</span></label>
+                    <select id="user_id" name="user_id" @error('user_id') aria-invalid="true" @enderror>
+                        <option value="">{{ __('ui.no_account_linked') }}</option>
+                        @foreach ($users as $user)
+                            <option value="{{ $user->id }}" @selected(old('user_id') == $user->id)>{{ $user->name }} ({{ $user->email }})</option>
+                        @endforeach
+                    </select>
+                    @error('user_id')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </div>
 
-    <button class="btn btn-success" type="submit">
-        Save Customer
-    </button>
+                <fieldset class="admin-selection-group">
+                    <legend>{{ __('ui.subscribed_services') }} <span class="admin-field-optional">{{ __('ui.optional') }}</span></legend>
+                    @forelse ($services as $service)
+                        <label class="admin-checkbox-option">
+                            <input type="checkbox" name="service_ids[]" value="{{ $service->id }}" @checked(in_array($service->id, old('service_ids', [])))>
+                            <span>{{ $service->name }}</span>
+                        </label>
+                    @empty
+                        <p class="admin-form-help">{{ __('ui.no_services_available') }}</p>
+                    @endforelse
+                    @error('service_ids')<span class="admin-field-error">{{ $message }}</span>@enderror
+                </fieldset>
+            </div>
 
-    <a class="btn btn-secondary" href="{{ route('customers.index') }}">
-        Cancel
-    </a>
-</form>
-
-    </div>
-</main>
-
-<footer class="footer">AWCC Customer Management System</footer>
-</body>
-</html>
+            <div class="admin-form-actions">
+                <button class="admin-button" type="submit">{{ __('ui.save_customer') }}</button>
+                <a class="admin-button admin-button-cancel" href="{{ route('customers.index') }}">{{ __('ui.cancel') }}</a>
+            </div>
+        </form>
+    </section>
+@endsection

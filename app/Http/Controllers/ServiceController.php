@@ -32,7 +32,7 @@ class ServiceController extends Controller
     {
         Service::create($this->validated($request));
 
-        return redirect()->route('services.index')->with('success', 'Service created successfully.');
+        return redirect()->route('services.index')->with('success', __('ui.service_created'));
     }
 
     public function show(Service $service)
@@ -51,14 +51,14 @@ class ServiceController extends Controller
     {
         $service->update($this->validated($request));
 
-        return redirect()->route('services.index')->with('success', 'Service updated successfully.');
+        return redirect()->route('services.index')->with('success', __('ui.service_updated'));
     }
 
     public function destroy(Service $service)
     {
         $service->delete();
 
-        return redirect()->route('services.index')->with('success', 'Service deleted successfully.');
+        return redirect()->route('services.index')->with('success', __('ui.service_deleted'));
     }
 
     private function validated(Request $request): array

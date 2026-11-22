@@ -1,11 +1,9 @@
 
 @extends('layouts.app')
 
-@section('title', 'AWCC - د مخابراتي خدماتو سیستم')
+@section('title', __('public.title'))
 
 @push('styles')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
@@ -75,9 +73,14 @@ opacity:.3
 .hero-content{
 position:relative;
 z-index:1;
-max-width:800px;
+max-width:1200px;
 margin:0 auto
 }
+
+.hero-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(420px,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center;text-align:start}
+.hero-copy{max-width:620px}
+.hero-visual{margin:0;position:relative;border:1px solid rgba(255,255,255,.22);border-radius:var(--radius-xl);overflow:hidden;background:rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 
 .hero h1{
 font-size:2.5rem;
@@ -115,6 +118,7 @@ min-width:120px
 }
 
 .illustration-icon{font-size:2.5rem}
+.illustration-icon .awcc-icon{width:1em;height:1em}
 .illustration-text{font-size:.9rem;font-weight:500}
 
 /* Sections */
@@ -516,6 +520,9 @@ line-height:1.7
 
 /* Responsive */
 @media(max-width:992px){
+.hero-layout{grid-template-columns:1fr;text-align:center}
+.hero-copy{margin-inline:auto}
+.hero-visual{max-width:720px;margin-inline:auto}
 .hero h1{font-size:2rem}
 .hero p{font-size:1rem}
 .section-title h2{font-size:1.75rem}
@@ -576,15 +583,22 @@ gap:var(--spacing-xs)
 
 <section class="hero">
 <div class="container hero-content">
-<h1>افغان وایرلس نیټورک شبکه</h1>
-<p>دا سیستم د افغان وایرلس مخابراتي شرکت لپاره د مشتریانو، سیمکارتونو، غوښتنلیکونو، میسجونه، انټرنیټ ډیټا، او بیل مدیریت لپاره یوشه حل وړاندی کوي.</p>
+<div class="hero-layout">
+<div class="hero-copy">
+<h1>{{ __('public.hero_title') }}</h1>
+<p>{{ __('public.hero_description') }}</p>
 <div class="hero-illustration">
-<div class="illustration-item"><span class="illustration-icon">👨🏼‍🤝‍👨🏽</span><span class="illustration-text">مشتریان</span></div>
-<div class="illustration-item"><span class="illustration-icon">📱</span><span class="illustration-text">سیمکارتونه</span></div>
-<div class="illustration-item"><span class="illustration-icon">📞</span><span class="illustration-text">غوښتنلیکونه</span></div>
-<div class="illustration-item"><span class="illustration-icon">💬</span><span class="illustration-text">میسجونه</span></div>
-<div class="illustration-item"><span class="illustration-icon">🌐</span><span class="illustration-text">انټرنیټ</span></div>
-<div class="illustration-item"><span class="illustration-icon">💰</span><span class="illustration-text">بیلونه</span></div>
+<div class="illustration-item"><span class="illustration-icon"><x-icon name="users" /></span><span class="illustration-text">{{ __('ui.customers') }}</span></div>
+<div class="illustration-item"><span class="illustration-icon"><x-icon name="sim-card" /></span><span class="illustration-text">{{ __('ui.sim_cards') }}</span></div>
+<div class="illustration-item"><span class="illustration-icon"><x-icon name="phone" /></span><span class="illustration-text">{{ __('public.applications') }}</span></div>
+<div class="illustration-item"><span class="illustration-icon"><x-icon name="message-square" /></span><span class="illustration-text">{{ __('ui.contact_messages') }}</span></div>
+<div class="illustration-item"><span class="illustration-icon"><x-icon name="globe" /></span><span class="illustration-text">{{ __('public.internet') }}</span></div>
+<div class="illustration-item"><span class="illustration-icon"><x-icon name="receipt" /></span><span class="illustration-text">{{ __('public.bills') }}</span></div>
+</div>
+</div>
+<figure class="hero-visual">
+<img src="{{ asset('images/awcc-telecom-hero.webp') }}" width="1600" height="900" alt="{{ __('public.hero_title') }}" fetchpriority="high">
+</figure>
 </div>
 </div>
 </section>
@@ -592,16 +606,16 @@ gap:var(--spacing-xs)
 <section class="features">
 <div class="container">
 <div class="section-title">
-<h2>اساسي ځانګړتیاوې</h2>
-<p>زموږ سیستم ټولنې مخابراتي خدماتو لپاره یو شه حل وړاندی کوي</p>
+<h2>{{ __('public.core_features') }}</h2>
+<p>{{ __('public.core_features_description') }}</p>
 </div>
 <div class="features-grid">
-<div class="feature-card"><div class="feature-icon">👨🏼‍🤝‍👨🏽</div><h3>د مشتریانو مدیریت</h3><p>د ټولو مشتریانو معلومات، حالت، او حسابونه آسانه مدیریت کړئ.</p></div>
-<div class="feature-card"><div class="feature-icon">📱</div><h3>د سیمکارتونو مدیریت</h3><p>سیمکارتونه راجسټر کړئ، فعال او غیر فعال کړئ، اوپه هر څه یی سمبال کړئ.</p></div>
-<div class="feature-card"><div class="feature-icon">📞</div><h3>د غوښتنلیکونو تعقیب</h3><p>د ټولو غوښتنلیکونو ریکارډونه وګورئ او تحلیل کړئ.</p></div>
-<div class="feature-card"><div class="feature-icon">💌</div><h3>د میسجونومدیریت</h3><p>میسجونه راولیږئ، وګورئ، او مدیریت کړئ.</p></div>
-<div class="feature-card"><div class="feature-icon">🌐</div><h3>انټرنیټ ډیټا بسته</h3><p>د انټرنیټ ډیټا بسته ایجاد کړئ، تخصیص کړئ، او مدیریت کړئ.</p></div>
-<div class="feature-card"><div class="feature-icon">💵</div><h3>بیل سیستم</h3><p>بیل فکتورې ایجاد کړئ، تادیاتو تعقیب کړئ، او حسابونه سمبال کړئ.</p></div>
+<div class="feature-card"><div class="feature-icon"><x-icon name="users" /></div><h3>{{ __('public.customer_management') }}</h3><p>{{ __('public.customer_management_description') }}</p></div>
+<div class="feature-card"><div class="feature-icon"><x-icon name="sim-card" /></div><h3>{{ __('public.sim_management') }}</h3><p>{{ __('public.sim_management_description') }}</p></div>
+<div class="feature-card"><div class="feature-icon"><x-icon name="activity" /></div><h3>{{ __('public.request_tracking') }}</h3><p>{{ __('public.request_tracking_description') }}</p></div>
+<div class="feature-card"><div class="feature-icon"><x-icon name="mail" /></div><h3>{{ __('public.message_management') }}</h3><p>{{ __('public.message_management_description') }}</p></div>
+<div class="feature-card"><div class="feature-icon"><x-icon name="globe" /></div><h3>{{ __('public.data_packages') }}</h3><p>{{ __('public.data_packages_description') }}</p></div>
+<div class="feature-card"><div class="feature-icon"><x-icon name="circle-dollar-sign" /></div><h3>{{ __('public.billing_system') }}</h3><p>{{ __('public.billing_system_description') }}</p></div>
 </div>
 </div>
 </section>
@@ -609,29 +623,29 @@ gap:var(--spacing-xs)
 <section class="customers-section">
 <div class="container">
 <div class="section-title">
-<h2>اخیراضافه شوي مشتریان</h2>
-<p>د افغان وایرلس مشتریانو لیست</p>
+<h2>{{ __('public.recent_customers') }}</h2>
+<p>{{ __('public.customer_list') }}</p>
 </div>
 <div class="customers-grid">
 <div class="customer-card">
-<div class="customer-header"><span class="customer-name">احمد خان</span><span class="customer-status status-active">فعال</span></div>
+<div class="customer-header"><span class="customer-name">احمد خان</span><span class="customer-status status-active">{{ __('public.active') }}</span></div>
 <div class="customer-info">
-<div class="customer-info-item"><span>تلیفون:</span><span>0700123456</span></div>
-<div class="customer-info-item"><span>بیلانس:</span><span>1,500 افغانی</span></div>
+<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700123456</span></div>
+<div class="customer-info-item"><span>{{ __('public.balance_label') }}</span><span>1,500 افغانی</span></div>
 </div>
 </div>
 <div class="customer-card">
-<div class="customer-header"><span class="customer-name">محمدی</span><span class="customer-status status-active">فعال</span></div>
+<div class="customer-header"><span class="customer-name">محمدی</span><span class="customer-status status-active">{{ __('public.active') }}</span></div>
 <div class="customer-info">
-<div class="customer-info-item"><span>تلیفون:</span><span>0700234567</span></div>
-<div class="customer-info-item"><span>بیلانس:</span><span>2,300 افغانی</span></div>
+<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700234567</span></div>
+<div class="customer-info-item"><span>{{ __('public.balance_label') }}</span><span>2,300 افغانی</span></div>
 </div>
 </div>
 <div class="customer-card">
-<div class="customer-header"><span class="customer-name">علي</span><span class="customer-status status-blocked">بلاک شوی</span></div>
+<div class="customer-header"><span class="customer-name">علي</span><span class="customer-status status-blocked">{{ __('public.blocked') }}</span></div>
 <div class="customer-info">
-<div class="customer-info-item"><span>تلیفون:</span><span>0700345678</span></div>
-<div class="customer-info-item"><span>بیلانس:</span><span>0 افغانی</span></div>
+<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700345678</span></div>
+<div class="customer-info-item"><span>{{ __('public.balance_label') }}</span><span>0 افغانی</span></div>
 </div>
 </div>
 </div>
@@ -641,18 +655,18 @@ gap:var(--spacing-xs)
 <section class="simcards-section">
 <div class="container">
 <div class="section-title">
-<h2>سیمکارتونه</h2>
-<p>د افغان وایرلس سیمکارتونو لیست</p>
+<h2>{{ __('public.sim_cards_title') }}</h2>
+<p>{{ __('public.sim_cards_description') }}</p>
 </div>
 <div class="simcards-grid">
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status active">فعال</span></div><div class="simcard-number">0700123456</div><div class="simcard-owner">احمد خان</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status active">فعال</span></div><div class="simcard-number">0700234567</div><div class="simcard-owner">محمدی</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status inactive">غیر فعال</span></div><div class="simcard-number">0700345678</div><div class="simcard-owner">محمد علی</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status active">فعال</span></div><div class="simcard-number">0700456789</div><div class="simcard-owner">احمد</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status active">فعال</span></div><div class="simcard-number">0700567890</div><div class="simcard-owner">عبدالله</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status inactive">غیر فعال</span></div><div class="simcard-number">0700678901</div><div class="simcard-owner">کریم</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status active">فعال</span></div><div class="simcard-number">0700567890</div><div class="simcard-owner">خان</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon">📱</span><span class="simcard-status inactive">غیر فعال</span></div><div class="simcard-number">0700678901</div><div class="simcard-owner">جانان</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700123456</div><div class="simcard-owner">احمد خان</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700234567</div><div class="simcard-owner">محمدی</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700345678</div><div class="simcard-owner">محمد علی</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700456789</div><div class="simcard-owner">احمد</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700567890</div><div class="simcard-owner">عبدالله</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700678901</div><div class="simcard-owner">کریم</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700567890</div><div class="simcard-owner">خان</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700678901</div><div class="simcard-owner">جانان</div></div>
 </div>
 </div>
 </section>
@@ -660,29 +674,29 @@ gap:var(--spacing-xs)
 <section class="billing-section">
 <div class="container">
 <div class="section-title">
-<h2>بیل معلومات</h2>
-<p>د مشتریانو بیل فکتور</p>
+<h2>{{ __('public.billing_information') }}</h2>
+<p>{{ __('public.customer_invoices') }}</p>
 </div>
 <div class="billing-grid">
 <div class="billing-card">
-<div class="billing-header"><span class="billing-customer">احمد خان</span><span class="billing-status paid">تاید شوی</span></div>
+<div class="billing-header"><span class="billing-customer">احمد خان</span><span class="billing-status paid">{{ __('public.paid') }}</span></div>
 <div class="billing-details">
-<div class="billing-item"><span class="billing-label">تایدکس</span><span class="billing-value amount">1,500 افغانی</span></div>
-<div class="billing-item"><span class="billing-label">بیلانس</span><span class="billing-value balance">0 افغانی</span></div>
+<div class="billing-item"><span class="billing-label">{{ __('public.amount_due') }}</span><span class="billing-value amount">1,500 افغانی</span></div>
+<div class="billing-item"><span class="billing-label">{{ __('public.balance') }}</span><span class="billing-value balance">0 افغانی</span></div>
 </div>
 </div>
 <div class="billing-card">
-<div class="billing-header"><span class="billing-customer">محمدی</span><span class="billing-status pending">پاتې</span></div>
+<div class="billing-header"><span class="billing-customer">محمدی</span><span class="billing-status pending">{{ __('public.pending') }}</span></div>
 <div class="billing-details">
-<div class="billing-item"><span class="billing-label">تایدکس</span><span class="billing-value amount">2,300 افغانی</span></div>
-<div class="billing-item"><span class="billing-label">بیلانس</span><span class="billing-value balance">2,300 افغانی</span></div>
+<div class="billing-item"><span class="billing-label">{{ __('public.amount_due') }}</span><span class="billing-value amount">2,300 افغانی</span></div>
+<div class="billing-item"><span class="billing-label">{{ __('public.balance') }}</span><span class="billing-value balance">2,300 افغانی</span></div>
 </div>
 </div>
 <div class="billing-card">
-<div class="billing-header"><span class="billing-customer">محمد</span><span class="billing-status overdue">د وخت تیر</span></div>
+<div class="billing-header"><span class="billing-customer">محمد</span><span class="billing-status overdue">{{ __('public.overdue') }}</span></div>
 <div class="billing-details">
-<div class="billing-item"><span class="billing-label">تایدکس</span><span class="billing-value amount">500 افغانی</span></div>
-<div class="billing-item"><span class="billing-label">بیلانس</span><span class="billing-value balance">500 افغانی</span></div>
+<div class="billing-item"><span class="billing-label">{{ __('public.amount_due') }}</span><span class="billing-value amount">500 افغانی</span></div>
+<div class="billing-item"><span class="billing-label">{{ __('public.balance') }}</span><span class="billing-value balance">500 افغانی</span></div>
 </div>
 </div>
 </div>
@@ -692,16 +706,16 @@ gap:var(--spacing-xs)
 <section class="modules-section">
 <div class="container">
 <div class="section-title">
-<h2>سیستم ماډلونه</h2>
-<p>د سیستم ټولې اصلي برخې</p>
+<h2>{{ __('public.system_modules') }}</h2>
+<p>{{ __('public.main_system_parts') }}</p>
 </div>
 <div class="modules-grid">
-<div class="module-card"><div class="module-icon">👨🏼‍🤝‍👨🏽</div><h3>مشتری ماډل</h3></div>
-<div class="module-card"><div class="module-icon">📱</div><h3>سیمکارت ماډل</h3></div>
-<div class="module-card"><div class="module-icon">📞</div><h3>غږ ماډل</h3></div>
-<div class="module-card"><div class="module-icon">💌</div><h3>میسجونه ماډل</h3></div>
-<div class="module-card"><div class="module-icon">🌐</div><h3>ډیټا ماډل</h3></div>
-<div class="module-card"><div class="module-icon">💵</div><h3>بیل ماډل</h3></div>
+<div class="module-card"><div class="module-icon"><x-icon name="users" /></div><h3>{{ __('public.customer_module') }}</h3></div>
+<div class="module-card"><div class="module-icon"><x-icon name="sim-card" /></div><h3>{{ __('public.sim_module') }}</h3></div>
+<div class="module-card"><div class="module-icon"><x-icon name="phone" /></div><h3>{{ __('public.voice_module') }}</h3></div>
+<div class="module-card"><div class="module-icon"><x-icon name="mail" /></div><h3>{{ __('public.message_module') }}</h3></div>
+<div class="module-card"><div class="module-icon"><x-icon name="globe" /></div><h3>{{ __('public.data_module') }}</h3></div>
+<div class="module-card"><div class="module-icon"><x-icon name="receipt" /></div><h3>{{ __('public.billing_module') }}</h3></div>
 </div>
 </div>
 </section>
@@ -709,13 +723,13 @@ gap:var(--spacing-xs)
 <section class="objectives-section">
 <div class="container">
 <div class="section-title section-title-white">
-<h2>د سیستم موخې</h2>
-<p>زموږ سیستم دا اهداف لري</p>
+<h2>{{ __('public.system_objectives') }}</h2>
+<p>{{ __('public.our_objectives') }}</p>
 </div>
 <div class="objectives-grid">
-<div class="objective-card"><div class="objective-icon">📺</div><h3>د ټولو خدماتو اتوماتیزیشن</h3><p>د مخابراتي خدماتو ټولو برخو اتوماتیک او منظم مدیریت.</p></div>
-<div class="objective-card"><div class="objective-icon">🛃</div><h3>د مشتری تجربه بهترول</h3><p>مشتریانو ته ښه خدمت او آسانه سیستم وړاندی کول.</p></div>
-<div class="objective-card"><div class="objective-icon">📊</div><h3>چټک راپور او نظارت</h3><p>د ټولو فعالیتونو تفصیلي راپورونه او نظارت.</p></div>
+<div class="objective-card"><div class="objective-icon"><x-icon name="monitor" /></div><h3>{{ __('public.service_automation') }}</h3><p>{{ __('public.service_automation_description') }}</p></div>
+<div class="objective-card"><div class="objective-icon"><x-icon name="user-check" /></div><h3>{{ __('public.customer_experience') }}</h3><p>{{ __('public.customer_experience_description') }}</p></div>
+<div class="objective-card"><div class="objective-icon"><x-icon name="chart-column" /></div><h3>{{ __('public.reporting_monitoring') }}</h3><p>{{ __('public.reporting_monitoring_description') }}</p></div>
 </div>
 </div>
 </section>
@@ -723,36 +737,36 @@ gap:var(--spacing-xs)
 <section class="demo-section">
 <div class="container">
 <div class="section-title">
-<h2>سیستم جوړښت</h2>
-<p>زموږ سیستم یوه جوړښت وګورئ</p>
+<h2>{{ __('public.system_preview') }}</h2>
+<p>{{ __('public.preview_description') }}</p>
 </div>
 <div class="demo-grid">
-<div class="demo-box"><div class="demo-preview">📱</div><div class="demo-content"><h3>مشتری پروفایل</h3><p>د مشتریانو لپاره آسان او کارپوه مرکز.</p></div></div>
-<div class="demo-box"><div class="demo-preview">📊</div><div class="demo-content"><h3>ادارې ډشبورډ</h3><p>د ادارې لپاره ښه ډشبورډ.</p></div></div>
-<div class="demo-box"><div class="demo-preview">💵</div><div class="demo-content"><h3>بیل سیستم</h3><p>د بیل آسان او چټک سیستم.</p></div></div>
+<div class="demo-box"><div class="demo-preview"><x-icon name="user" /></div><div class="demo-content"><h3>{{ __('public.customer_profile') }}</h3><p>{{ __('public.customer_profile_description') }}</p></div></div>
+<div class="demo-box"><div class="demo-preview"><x-icon name="layout-dashboard" /></div><div class="demo-content"><h3>{{ __('public.admin_dashboard') }}</h3><p>{{ __('public.admin_dashboard_description') }}</p></div></div>
+<div class="demo-box"><div class="demo-preview"><x-icon name="receipt" /></div><div class="demo-content"><h3>{{ __('public.billing_system') }}</h3><p>{{ __('public.billing_preview_description') }}</p></div></div>
 </div>
-<div class="demo-button"><a href="{{ url('/features') }}" class="btn btn-primary">جوړښت وګورئ</a></div>
+<div class="demo-button"><a href="{{ url('/features') }}" class="btn btn-primary">{{ __('public.view_features') }}</a></div>
 </div>
 </section>
 
 <section class="testimonials-section">
 <div class="container">
 <div class="section-title">
-<h2>مشتریانو نظرونه</h2>
-<p>زموږ مشتریانو تجربې</p>
+<h2>{{ __('public.customer_reviews') }}</h2>
+<p>{{ __('public.customer_experiences') }}</p>
 </div>
 <div class="testimonials-grid">
 <div class="testimonial-card">
-<p class="testimonial-text">دا سیستم زما د مخابراتي کارونو لپاره ډیره آسانه کړې. زه اوس ټول مشتریانو معلومات په آسانۍ سره سمبال کوم</p>
-<div class="testimonial-author"><div class="author-avatar">👨‍🏫</div><div class="author-info"><h4>احمد خان</h4><p>مشتری</p></div></div>
+<p class="testimonial-text">{{ __('public.testimonial_one') }}</p>
+<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>احمد خان</h4><p>{{ __('public.customer_role') }}</p></div></div>
 </div>
 <div class="testimonial-card">
-<p class="testimonial-text">د بیل سیستم ډیره چټکه او منظمه ده. زه په آسانۍ سره فکتورې ایجاد کوم او تادیاتو تعقیب کوم.</p>
-<div class="testimonial-author"><div class="author-avatar">👨‍🏫</div><div class="author-info"><h4>محمدی</h4><p>مشتری</p></div></div>
+<p class="testimonial-text">{{ __('public.testimonial_two') }}</p>
+<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>محمدی</h4><p>{{ __('public.customer_role') }}</p></div></div>
 </div>
 <div class="testimonial-card">
-<p class="testimonial-text">دا سیستم زموږ د شرکت لپاره ډیره ګټوره دی او ټول خدمات منظم شوي.</p>
-<div class="testimonial-author"><div class="author-avatar">👨‍🏫</div><div class="author-info"><h4>محمد علی</h4><p>شرکت مدیر</p></div></div>
+<p class="testimonial-text">{{ __('public.testimonial_three') }}</p>
+<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>محمد علی</h4><p>{{ __('public.company_manager') }}</p></div></div>
 </div>
 </div>
 </div>
@@ -761,13 +775,13 @@ gap:var(--spacing-xs)
 <section class="faq-section">
 <div class="container">
 <div class="section-title">
-<h2>پوښتل شوي پوښتنې</h2>
-<p>د عامو پوښتنو ځوابونه</p>
+<h2>{{ __('public.faq_title') }}</h2>
+<p>{{ __('public.faq_description') }}</p>
 </div>
 <div class="faq-list">
-<div class="faq-item"><div class="faq-question">ایا زموږ معلومات خوندي دي؟</div><div class="faq-answer">هو، زموږ سیستم ټول معلومات خوندي او کوډ شوي ساتي. موږ د امنیت لپاره پرمختللي ټیکنالوژي کاروو.</div></div>
-<div class="faq-item"><div class="faq-question">ایا زه کولای شم هر وخت بشپړ کړم؟</div><div class="faq-answer">هو، تاسو کولای شئ هر وخت خپل اشتراک بشپړ کړئ. هېڅ د درېځو یا جریمه نشته.</div></div>
-<div class="faq-item"><div class="faq-question">ایا سیستم د باور وړ دی؟</div><div class="faq-answer">هو، زموږ سیستم 99.9% د وخت فعالیت لري. موږ د 24/7 ملاتړ ټیم لرو.</div></div>
+<div class="faq-item"><div class="faq-question">{{ __('public.faq_security_question') }}</div><div class="faq-answer">{{ __('public.faq_security_answer') }}</div></div>
+<div class="faq-item"><div class="faq-question">{{ __('public.faq_subscription_question') }}</div><div class="faq-answer">{{ __('public.faq_subscription_answer') }}</div></div>
+<div class="faq-item"><div class="faq-question">{{ __('public.faq_reliability_question') }}</div><div class="faq-answer">{{ __('public.faq_reliability_answer') }}</div></div>
 </div>
 </div>
 </section>

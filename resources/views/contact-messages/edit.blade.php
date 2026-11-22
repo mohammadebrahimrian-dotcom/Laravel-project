@@ -1,15 +1,13 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Contact Message | AWCC</title>
+@section('title', __('ui.edit_contact_message').' | AWCC')
+@section('topbar_title', __('ui.edit_contact_message'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
-<main class="container">
-    <h1>Edit Contact Message</h1>
+@endpush
+
+@section('content')
+<h1>{{ __('ui.edit_contact_message') }}</h1>
 
     @if ($errors->any())
         <div class="card">
@@ -28,41 +26,39 @@
             @method('PUT')
 
             <p>
-                <label>Name</label><br>
+                <label>{{ __('ui.name') }}</label><br>
                 <input type="text" name="name"
                        value="{{ old('name', $message['name']) }}" required>
             </p>
 
             <p>
-                <label>Email</label><br>
+                <label>{{ __('ui.email') }}</label><br>
                 <input type="email" name="email"
                        value="{{ old('email', $message['email']) }}" required>
             </p>
 
             <p>
-                <label>Subject</label><br>
+                <label>{{ __('ui.subject') }}</label><br>
                 <input type="text" name="subject"
                        value="{{ old('subject', $message['subject']) }}" required>
             </p>
 
             <p>
-                <label>Message</label><br>
+                <label>{{ __('ui.message') }}</label><br>
                 <textarea name="message" required>{{ old('message', $message['message']) }}</textarea>
             </p>
 
             <p>
-                <label>Status</label><br>
+                <label>{{ __('ui.status') }}</label><br>
                 <select name="status" required>
-                    <option value="New" {{ old('status', $message['status']) == 'New' ? 'selected' : '' }}>New</option>
-                    <option value="Read" {{ old('status', $message['status']) == 'Read' ? 'selected' : '' }}>Read</option>
-                    <option value="Replied" {{ old('status', $message['status']) == 'Replied' ? 'selected' : '' }}>Replied</option>
+                    <option value="New" {{ old('status', $message['status']) == 'New' ? 'selected' : '' }}>{{ __('ui.status_new') }}</option>
+                    <option value="Read" {{ old('status', $message['status']) == 'Read' ? 'selected' : '' }}>{{ __('ui.read') }}</option>
+                    <option value="Replied" {{ old('status', $message['status']) == 'Replied' ? 'selected' : '' }}>{{ __('ui.replied') }}</option>
                 </select>
             </p>
 
-            <button class="btn btn-primary" type="submit">Update Message</button>
-            <a class="btn" href="{{ route('contact-messages.index') }}">Cancel</a>
+            <button class="admin-button" type="submit">{{ __('ui.update') }} {{ __('ui.message') }}</button>
+            <a class="admin-button admin-button-cancel" href="{{ route('contact-messages.index') }}">{{ __('ui.cancel') }}</a>
         </form>
     </div>
-</main>
-</body>
-</html>
+@endsection

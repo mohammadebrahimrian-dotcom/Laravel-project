@@ -1,35 +1,20 @@
+@extends('layouts.management')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Feature | AWCC</title>
+@section('title', __('ui.edit_feature').' | AWCC')
+@section('topbar_title', __('ui.edit_feature'))
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
-</head>
-<body>
+@endpush
 
-<nav class="navbar">
-    <h2>AWCC Management</h2>
-    <div>
-        <a href="{{ url('/features') }}">Website</a>
-        <a href="{{ route('customers.index') }}">Customers</a>
-        <a href="{{ route('simcards.index') }}">SIM Cards</a>
-        <a href="{{ route('billing.index') }}">Billing</a>
-        <a href="{{ route('features.index') }}">Features</a>
-    </div>
-</nav>
-
-<main class="container">
-
-    <div class="page-heading">
+@section('content')
+<div class="page-heading">
         <div>
-            <h1>Edit Feature</h1>
-            <p class="muted">Update existing feature information.</p>
+            <h1>{{ __('ui.edit_feature') }}</h1>
+            <p class="muted">{{ __('ui.edit_feature_description') }}</p>
         </div>
 
-        <a href="{{ route('features.index') }}" class="btn btn-secondary">
-            Back to Features
+        <a href="{{ route('features.index') }}" class="admin-button admin-button-cancel">
+            {{ __('ui.back_to') }} {{ __('ui.features') }}
         </a>
     </div>
 
@@ -41,7 +26,7 @@
             @method('PUT')
 
             <div class="form-group">
-                <label for="title">Feature Title</label>
+                <label for="title">{{ __('ui.feature_title') }}</label>
                 <input type="text" id="title" name="title"
                        value="{{ old('title', $feature['title']) }}" required>
                 @error('title')
@@ -50,7 +35,7 @@
             </div>
 
             <div class="form-group">
-                <label for="description">Description</label>
+                <label for="description">{{ __('ui.description') }}</label>
                 <textarea id="description" name="description"
                           rows="4" required>{{ old('description', $feature['description']) }}</textarea>
                 @error('description')
@@ -59,7 +44,7 @@
             </div>
 
             <div class="form-group">
-                <label for="icon">Icon</label>
+                <label for="icon">{{ __('ui.icon') }}</label>
                 <input type="text" id="icon" name="icon"
                        value="{{ old('icon', $feature['icon'] ?? '') }}">
                 @error('icon')
@@ -68,31 +53,23 @@
             </div>
 
             <div class="form-group">
-                <label for="points">Feature Points</label>
+                <label for="points">{{ __('ui.feature_points') }}</label>
                 <textarea id="points" name="points" rows="5" required>{{ old('points', implode("\n", $feature['points'] ?? [])) }}</textarea>
-                <small class="muted">Write each point on a separate line.</small>
+                <small class="muted">{{ __('ui.separate_lines_help') }}</small>
                 @error('points')
                     <p style="color:red;">{{ $message }}</p>
                 @enderror
             </div>
 
-            <button type="submit" class="btn btn-success">
-                Update Feature
+            <button type="submit" class="admin-button">
+                {{ __('ui.update_feature') }}
             </button>
 
-            <a href="{{ route('features.index') }}" class="btn btn-secondary">
-                Cancel
+            <a href="{{ route('features.index') }}" class="admin-button admin-button-cancel">
+                {{ __('ui.cancel') }}
             </a>
 
         </form>
 
     </div>
-
-</main>
-
-<footer class="footer">
-    AWCC Feature Management System
-</footer>
-
-</body>
-</html>
+@endsection

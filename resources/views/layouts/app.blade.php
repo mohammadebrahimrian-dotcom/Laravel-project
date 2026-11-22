@@ -1,18 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ in_array(app()->getLocale(), ['ps', 'fa'], true) ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'AWCC - Afghan Wireless')</title>
+    <title>@yield('title', __('ui.awcc_title'))</title>
 
     <link rel="stylesheet" href="{{ asset('css/shared.css') }}">
 
     @stack('styles')
 </head>
 
-<body>
+<body dir="{{ in_array(app()->getLocale(), ['ps', 'fa'], true) ? 'rtl' : 'ltr' }}">
 
     @include('partials.header')
 
@@ -22,6 +22,7 @@
 
     @include('partials.footer')
 
+    <script src="{{ asset('js/public-navigation.js') }}" defer></script>
     @stack('scripts')
 
 </body>

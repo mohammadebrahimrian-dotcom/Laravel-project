@@ -1,58 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AWCC Telecom Services Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+An academic Laravel 13 application for AWCC customer, SIM card, billing, service, feature, user, and contact-message management. It combines a public website with a protected dashboard, live analytics, report exports, scheduled billing automation, and English/Pashto/Dari localization.
 
-## About Laravel
+## Objectives and main features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Maintain validated telecom records and Eloquent relationships.
+- Enforce Admin, Employee, Customer, and guest access boundaries.
+- Provide complete CRUD with search, filters, sorting, pagination, messages, empty states, and responsive tables.
+- Display live customer, SIM, service, billing, revenue, collection, and chart data.
+- Export filtered CSV, XLSX, and PDF billing reports.
+- Run overdue-status updates, deduplicated Admin reminders, optional customer email reminders, and daily report generation.
+- Present an AWCC-branded responsive interface with LTR/RTL support.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology stack and requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+, Laravel 13, and MySQL 8
+- Blade, CSS, JavaScript, Dompdf, and Open XML XLSX generation
+- PHPUnit 12, Composer, npm, Vite, Tailwind tooling, and Laravel Pint
+- Windows 11 with Laragon, or an equivalent PHP/MySQL environment
+- Required Laravel extensions, PDO MySQL, and Zip enabled
 
-## Learning Laravel
+The configured database name is `awcc_management`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Installation
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+npm install
+Copy-Item .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Create `awcc_management`, configure `.env` for MySQL, and keep `APP_TIMEZONE=Asia/Kabul` for the intended deployment. Never commit `.env`.
 
-## Contributing
+Inspect migration state and apply only pending migrations:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```powershell
+php artisan migrate:status
+php artisan migrate
+```
 
-## Code of Conduct
+Do not use `migrate:fresh`, `migrate:refresh`, `migrate:reset`, or `db:wipe` on an existing project database.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Register a normal account, then create the first administrator through the secure password prompt:
 
-## Security Vulnerabilities
+```powershell
+php artisan awcc:make-admin admin@example.com
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The seeder imports legacy JSON records and adds demonstration records. Review it before running `php artisan db:seed`; do not seed an existing database without approval.
 
-## License
+## Starting the application
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Run these in separate Laragon terminals:
+
+```powershell
+php artisan serve
+php artisan queue:work
+php artisan schedule:work
+```
+
+Open `http://127.0.0.1:8000`. The protected management area is `/manage`. Run `npm run dev` for frontend development or `npm run build` for production assets.
+
+## User roles
+
+- **Admin:** dashboard, all CRUD modules, reports, user management, and Admin panel.
+- **Employee:** permitted management modules and reports, excluding user management and Admin panel.
+- **Customer:** public application only; management access is forbidden.
+
+Public registration creates a Customer-role user and matching Customer profile in one transaction. Login and registration are throttled. Inactive accounts cannot authenticate or remain in management sessions.
+
+## Reporting
+
+The Reports page applies validated start date, end date, payment status, and customer filters consistently to rows and totals.
+
+- CSV uses UTF-8 and spreadsheet-formula injection protection.
+- XLSX uses the Open XML spreadsheet content type.
+- PDF uses Dompdf with remote resources disabled.
+
+## Scheduler and notifications
+
+- `00:05` — normalize overdue billing statuses.
+- `08:00` — optional customer due-bill email reminders.
+- `08:00` — deduplicated database notifications for active Admin users.
+- `23:55` — create `storage/app/reports/billing-YYYY-MM-DD.csv`.
+
+Preview overdue candidates without dispatching work:
+
+```powershell
+php artisan awcc:billing-overdue-notifications
+```
+
+Queue Admin notification jobs only after reviewing the preview:
+
+```powershell
+php artisan awcc:billing-overdue-notifications --dispatch
+```
+
+Customer email reminders are disabled by default. Enable `AWCC_BILLING_EMAIL_REMINDERS=true` only with an approved mail configuration. The example mailer writes to logs.
+
+## Testing and quality checks
+
+```powershell
+php artisan test
+php artisan route:list --except-vendor
+php artisan migrate:status
+php artisan config:show app
+php artisan schedule:list
+vendor\bin\pint --test
+composer validate --no-check-publish
+git diff --check
+```
+
+Tests use in-memory SQLite and do not reset the configured MySQL database.
+
+## Project structure
+
+```text
+app/Http/Controllers     CRUD, authentication, dashboard, and reporting
+app/Http/Middleware      active-account, role, and locale middleware
+app/Models               Eloquent models and relationships
+app/Jobs                 billing reminders and daily reports
+database                 migrations, factories, seeder, and legacy source data
+public                   browser-ready CSS and JavaScript
+resources                Blade templates, translations, and source assets
+routes                   web routes, commands, and scheduled tasks
+tests                    unit and feature regression tests
+```
+
+Submission documentation:
+
+- [Project report](PROJECT_REPORT.md)
+- [Final audit checklist](PROJECT_AUDIT.md)
+- [Screenshots checklist](SCREENSHOTS_CHECKLIST.md)

@@ -81,10 +81,10 @@ class SimpleXlsx
             $cells = [];
             foreach (array_values($row) as $columnIndex => $value) {
                 $reference = self::columnName($columnIndex + 1).$rowNumber;
-                if ($rowIndex > 0 && is_numeric($value)) {
+                if ($rowIndex > 0 && (is_int($value) || is_float($value))) {
                     $cells[] = '<c r="'.$reference.'"><v>'.htmlspecialchars((string) $value, ENT_XML1).'</v></c>';
                 } else {
-                    $text = htmlspecialchars((string) ($value ?? ''), ENT_XML1 | ENT_QUOTES, 'UTF-8');
+                    $text = self::escapeXmlText((string) ($value ?? ''));
                     $cells[] = '<c r="'.$reference.'" t="inlineStr"><is><t xml:space="preserve">'.$text.'</t></is></c>';
                 }
             }
@@ -95,6 +95,13 @@ class SimpleXlsx
             .'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
             .implode('', $xmlRows)
             .'</sheetData></worksheet>';
+    }
+
+    private static function escapeXmlText(string $value): string
+    {
+        $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $value) ?? '';
+
+        return htmlspecialchars($value, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     private static function columnName(int $number): string
