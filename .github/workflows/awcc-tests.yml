@@ -1,0 +1,55 @@
+name: AWCC verification
+on:
+  push:
+    branches: [codex/awcc-dashboard-automation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  laravel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      MAIL_MAILER: array
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, zip, gd, pdo_sqlite
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan config:clear
+      - run: php artisan test
+      - run: php artisan view:cache
+        if: success() || failure()
+      - run: php artisan route:list
+        if: success() || failure()
+      - run: php artisan schedule:list
+        if: success() || failure()
+      - run: vendor/bin/pint --test
+        if: success() || failure()
+      - run: composer audit --locked
+        if: success() || failure()
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts
+      - run: npm run build
+      - run: npm audit
+        if: success() || failure()
