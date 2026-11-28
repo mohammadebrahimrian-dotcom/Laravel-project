@@ -36,7 +36,7 @@
                             <tr>
                                 <td>{{ $customer->id }}</td>
                                 <td>{{ $customer->name }}</td>
-                                <td>{{ $customer->phone }}</td>
+                                <td>{{ '••••••'.(strlen((string) $customer->phone) > 4 ? substr((string) $customer->phone, -4) : '') }}</td>
                             </tr>
                         @empty
                             <tr>
