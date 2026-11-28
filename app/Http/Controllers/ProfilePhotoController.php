@@ -37,6 +37,10 @@ class ProfilePhotoController extends Controller
         $previousPath = $user->profile_photo_path;
         $newPath = $validated['photo']->store('profile-photos', 'local');
 
+        if ($newPath === false) {
+            abort(503, 'Profile photo storage is temporarily unavailable.');
+        }
+
         try {
             $user->forceFill(['profile_photo_path' => $newPath])->save();
         } catch (\Throwable $exception) {
