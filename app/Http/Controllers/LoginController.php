@@ -37,6 +37,9 @@ class LoginController extends Controller
 
         if (Auth::user()->status !== 'Active') {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
             throw ValidationException::withMessages([
                 'email' => __('ui.inactive_account'),
             ]);
