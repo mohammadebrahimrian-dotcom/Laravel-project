@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\User;
 use App\Support\TableQuery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CustomerController extends Controller
 {
@@ -52,8 +53,10 @@ class CustomerController extends Controller
         $serviceIds = $validated['service_ids'] ?? [];
         unset($validated['service_ids']);
 
-        $customer = Customer::create($validated);
-        $customer->services()->sync($serviceIds);
+        DB::transaction(function () use ($validated, $serviceIds): void {
+            $customer = Customer::create($validated);
+            $customer->services()->sync($serviceIds);
+        });
 
         return redirect()->route('customers.index')->with('success', __('ui.customer_created'));
     }
@@ -90,8 +93,10 @@ class CustomerController extends Controller
         $serviceIds = $validated['service_ids'] ?? [];
         unset($validated['service_ids']);
 
-        $customer->update($validated);
-        $customer->services()->sync($serviceIds);
+        DB::transaction(function () use ($customer, $validated, $serviceIds): void {
+            $customer->update($validated);
+            $customer->services()->sync($serviceIds);
+        });
 
         return redirect()->route('customers.index')->with('success', __('ui.customer_updated'));
     }
