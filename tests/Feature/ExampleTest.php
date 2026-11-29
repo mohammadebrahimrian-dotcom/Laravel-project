@@ -141,15 +141,17 @@ class ExampleTest extends TestCase
             ->assertSee('action="'.route('logout').'"', false);
     }
 
-    public function test_public_customers_page_displays_factory_created_customers(): void
+    public function test_public_customers_page_displays_only_masked_customer_data(): void
     {
         $customer = Customer::factory()->create();
 
         $this->get('/customers')
             ->assertOk()
-            ->assertSee((string) $customer->id)
-            ->assertSee($customer->name)
-            ->assertSee($customer->phone)
+            ->assertSee('CUST-001')
+            ->assertSee($customer->maskedName())
+            ->assertSee($customer->maskedPhone())
+            ->assertDontSee($customer->name)
+            ->assertDontSee($customer->phone)
             ->assertDontSee($customer->email);
     }
 
@@ -173,7 +175,8 @@ class ExampleTest extends TestCase
 
         $user = User::where('email', 'amina@example.test')->firstOrFail();
         $customer = $user->customer;
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect('/index');
+        $this->assertAuthenticatedAs($user);
         $this->assertSame('Customer', $user->role);
         $this->assertTrue(Hash::check('a-strong-password', $user->password));
         $this->assertNotNull($customer);
@@ -771,7 +774,7 @@ class ExampleTest extends TestCase
             ->assertSessionHasErrors('status');
     }
 
-    public function test_server_pdf_is_pending_and_print_report_supports_unicode(): void
+    public function test_server_pdf_download_and_browser_print_report_support_unicode(): void
     {
         $admin = User::factory()->create(['role' => 'Admin']);
         $customer = Customer::create([
@@ -803,6 +806,38 @@ class ExampleTest extends TestCase
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
         $this->assertStringStartsWith('%PDF-', $pdfResponse->getContent());
+    }
+
+    public function test_direct_pashto_and_dari_pdf_exports_use_the_rtl_renderer(): void
+    {
+        $admin = User::factory()->create(['role' => 'Admin', 'status' => 'Active']);
+        $customer = Customer::create([
+            'name' => 'پښتو او دري پېرودونکی',
+            'phone' => '0700111222',
+            'email' => 'rtl-pdf@example.test',
+        ]);
+        Billing::create([
+            'customer_id' => $customer->id,
+            'customer_name' => $customer->name,
+            'amount' => 1250.75,
+            'status' => Billing::STATUS_PAID,
+            'due_date' => today(),
+        ]);
+
+        foreach (['ps', 'fa'] as $locale) {
+            $response = $this->actingAs($admin)
+                ->withSession(['locale' => $locale])
+                ->get(route('manage.reports.export', 'pdf'))
+                ->assertOk()
+                ->assertHeader('content-type', 'application/pdf')
+                ->assertHeader('content-disposition');
+
+            $content = $response->getContent();
+            $this->assertStringStartsWith('%PDF-', $content);
+            $this->assertStringContainsString("/Lang ({$locale})", $content);
+            $this->assertStringContainsString('/Direction /R2L', $content);
+            $this->assertStringEndsWith('%%EOF', trim($content));
+        }
     }
 
     public function test_empty_report_has_a_clear_state(): void

@@ -6,6 +6,7 @@ use App\Models\Billing;
 use App\Models\Customer;
 use App\Models\Service;
 use App\Models\Simcard;
+use App\Services\RtlPdfRenderer;
 use App\Support\SimpleXlsx;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
@@ -46,7 +47,7 @@ class ReportsController extends Controller
                 ? round((float) $summary['paid_amount'] * 100 / $totalBilledAmount, 1)
                 : null;
 
-            return Pdf::loadView('reports.pdf', [
+            $viewData = [
                 'generatedAt' => $generatedAt,
                 'filterSummary' => $this->filterSummary($filters),
                 'systemTotals' => [
@@ -74,7 +75,18 @@ class ReportsController extends Controller
                     ],
                 ],
                 'recentBills' => $bills->take(8),
-            ])
+            ];
+
+            if (in_array(app()->getLocale(), ['ps', 'fa'], true)) {
+                $pdf = app(RtlPdfRenderer::class)->render(view('reports.pdf', $viewData)->render());
+
+                return response($pdf, 200, [
+                    'Content-Type' => 'application/pdf',
+                    'Content-Disposition' => "attachment; filename=\"AWCC-Management-Report-{$date}.pdf\"",
+                ]);
+            }
+
+            return Pdf::loadView('reports.pdf', $viewData)
                 ->setOption('isRemoteEnabled', false)
                 ->setPaper('a4', 'portrait')
                 ->download("AWCC-Management-Report-{$date}.pdf");

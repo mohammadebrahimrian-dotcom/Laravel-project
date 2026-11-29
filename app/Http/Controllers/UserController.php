@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Support\TableQuery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -74,10 +76,15 @@ class UserController extends Controller
             ]);
         }
 
-        if (blank($validated['password'])) {
+        $passwordChanged = filled($validated['password'] ?? null);
+        if (! $passwordChanged) {
             unset($validated['password']);
         }
         $user->update($validated);
+
+        if ($validated['status'] === 'Inactive' || $passwordChanged) {
+            $this->invalidateDatabaseSessions($user);
+        }
 
         return redirect()->route('users.index')->with('success', __('ui.user_updated'));
     }
@@ -85,8 +92,16 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         abort_if($user->is(auth()->user()), 403, 'You cannot delete your own account.');
+        $this->invalidateDatabaseSessions($user);
         $user->delete();
 
         return redirect()->route('users.index')->with('success', __('ui.user_deleted'));
+    }
+
+    private function invalidateDatabaseSessions(User $user): void
+    {
+        if (config('session.driver') === 'database' && Schema::hasTable('sessions')) {
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+        }
     }
 }

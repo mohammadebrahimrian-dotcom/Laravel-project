@@ -628,23 +628,23 @@ gap:var(--spacing-xs)
 </div>
 <div class="customers-grid">
 <div class="customer-card">
-<div class="customer-header"><span class="customer-name">احمد خان</span><span class="customer-status status-active">{{ __('public.active') }}</span></div>
+<div class="customer-header"><span class="customer-name">{{ __('ui.customer') }} 1</span><span class="customer-status status-active">{{ __('public.active') }}</span></div>
 <div class="customer-info">
-<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700123456</span></div>
+<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700••••56</span></div>
 <div class="customer-info-item"><span>{{ __('public.balance_label') }}</span><span>1,500 افغانی</span></div>
 </div>
 </div>
 <div class="customer-card">
-<div class="customer-header"><span class="customer-name">محمدی</span><span class="customer-status status-active">{{ __('public.active') }}</span></div>
+<div class="customer-header"><span class="customer-name">{{ __('ui.customer') }} 2</span><span class="customer-status status-active">{{ __('public.active') }}</span></div>
 <div class="customer-info">
-<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700234567</span></div>
+<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700••••67</span></div>
 <div class="customer-info-item"><span>{{ __('public.balance_label') }}</span><span>2,300 افغانی</span></div>
 </div>
 </div>
 <div class="customer-card">
-<div class="customer-header"><span class="customer-name">علي</span><span class="customer-status status-blocked">{{ __('public.blocked') }}</span></div>
+<div class="customer-header"><span class="customer-name">{{ __('ui.customer') }} 3</span><span class="customer-status status-blocked">{{ __('public.blocked') }}</span></div>
 <div class="customer-info">
-<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700345678</span></div>
+<div class="customer-info-item"><span>{{ __('public.phone_label') }}</span><span>0700••••78</span></div>
 <div class="customer-info-item"><span>{{ __('public.balance_label') }}</span><span>0 افغانی</span></div>
 </div>
 </div>
@@ -659,14 +659,14 @@ gap:var(--spacing-xs)
 <p>{{ __('public.sim_cards_description') }}</p>
 </div>
 <div class="simcards-grid">
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700123456</div><div class="simcard-owner">احمد خان</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700234567</div><div class="simcard-owner">محمدی</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700345678</div><div class="simcard-owner">محمد علی</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700456789</div><div class="simcard-owner">احمد</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700567890</div><div class="simcard-owner">عبدالله</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700678901</div><div class="simcard-owner">کریم</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700567890</div><div class="simcard-owner">خان</div></div>
-<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700678901</div><div class="simcard-owner">جانان</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700••••56</div><div class="simcard-owner">{{ __('ui.customer') }} 1</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700••••67</div><div class="simcard-owner">{{ __('ui.customer') }} 2</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700••••78</div><div class="simcard-owner">{{ __('ui.customer') }} 3</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700••••89</div><div class="simcard-owner">{{ __('ui.customer') }} 4</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700••••90</div><div class="simcard-owner">{{ __('ui.customer') }} 5</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700••••01</div><div class="simcard-owner">{{ __('ui.customer') }} 6</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status active">{{ __('public.active') }}</span></div><div class="simcard-number">0700••••90</div><div class="simcard-owner">{{ __('ui.customer') }} 7</div></div>
+<div class="simcard"><div class="simcard-header"><span class="simcard-icon"><x-icon name="sim-card" /></span><span class="simcard-status inactive">{{ __('public.inactive') }}</span></div><div class="simcard-number">0700••••01</div><div class="simcard-owner">{{ __('ui.customer') }} 8</div></div>
 </div>
 </div>
 </section>
@@ -679,21 +679,21 @@ gap:var(--spacing-xs)
 </div>
 <div class="billing-grid">
 <div class="billing-card">
-<div class="billing-header"><span class="billing-customer">احمد خان</span><span class="billing-status paid">{{ __('public.paid') }}</span></div>
+<div class="billing-header"><span class="billing-customer">{{ __('ui.customer') }} 1</span><span class="billing-status paid">{{ __('public.paid') }}</span></div>
 <div class="billing-details">
 <div class="billing-item"><span class="billing-label">{{ __('public.amount_due') }}</span><span class="billing-value amount">1,500 افغانی</span></div>
 <div class="billing-item"><span class="billing-label">{{ __('public.balance') }}</span><span class="billing-value balance">0 افغانی</span></div>
 </div>
 </div>
 <div class="billing-card">
-<div class="billing-header"><span class="billing-customer">محمدی</span><span class="billing-status pending">{{ __('public.pending') }}</span></div>
+<div class="billing-header"><span class="billing-customer">{{ __('ui.customer') }} 2</span><span class="billing-status pending">{{ __('public.pending') }}</span></div>
 <div class="billing-details">
 <div class="billing-item"><span class="billing-label">{{ __('public.amount_due') }}</span><span class="billing-value amount">2,300 افغانی</span></div>
 <div class="billing-item"><span class="billing-label">{{ __('public.balance') }}</span><span class="billing-value balance">2,300 افغانی</span></div>
 </div>
 </div>
 <div class="billing-card">
-<div class="billing-header"><span class="billing-customer">محمد</span><span class="billing-status overdue">{{ __('public.overdue') }}</span></div>
+<div class="billing-header"><span class="billing-customer">{{ __('ui.customer') }} 3</span><span class="billing-status overdue">{{ __('public.overdue') }}</span></div>
 <div class="billing-details">
 <div class="billing-item"><span class="billing-label">{{ __('public.amount_due') }}</span><span class="billing-value amount">500 افغانی</span></div>
 <div class="billing-item"><span class="billing-label">{{ __('public.balance') }}</span><span class="billing-value balance">500 افغانی</span></div>
@@ -758,15 +758,15 @@ gap:var(--spacing-xs)
 <div class="testimonials-grid">
 <div class="testimonial-card">
 <p class="testimonial-text">{{ __('public.testimonial_one') }}</p>
-<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>احمد خان</h4><p>{{ __('public.customer_role') }}</p></div></div>
+<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>{{ __('ui.customer') }} 1</h4><p>{{ __('public.customer_role') }}</p></div></div>
 </div>
 <div class="testimonial-card">
 <p class="testimonial-text">{{ __('public.testimonial_two') }}</p>
-<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>محمدی</h4><p>{{ __('public.customer_role') }}</p></div></div>
+<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>{{ __('ui.customer') }} 2</h4><p>{{ __('public.customer_role') }}</p></div></div>
 </div>
 <div class="testimonial-card">
 <p class="testimonial-text">{{ __('public.testimonial_three') }}</p>
-<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>محمد علی</h4><p>{{ __('public.company_manager') }}</p></div></div>
+<div class="testimonial-author"><div class="author-avatar"><x-icon name="user" /></div><div class="author-info"><h4>{{ __('ui.customer') }} 3</h4><p>{{ __('public.company_manager') }}</p></div></div>
 </div>
 </div>
 </div>

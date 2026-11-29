@@ -34,9 +34,9 @@
                     <tbody>
                         @forelse ($customers as $customer)
                             <tr>
-                                <td>{{ $customer->id }}</td>
-                                <td>{{ $customer->name }}</td>
-                                <td>{{ '••••••'.(strlen((string) $customer->phone) > 4 ? substr((string) $customer->phone, -4) : '') }}</td>
+                                <td>CUST-{{ str_pad((string) (($customers->currentPage() - 1) * $customers->perPage() + $loop->iteration), 3, '0', STR_PAD_LEFT) }}</td>
+                                <td>{{ $customer->maskedName() }}</td>
+                                <td>{{ $customer->maskedPhone() }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -46,6 +46,7 @@
                     </tbody>
                 </table>
             </div>
+            {{ $customers->links() }}
         </div>
     </section>
     <!-- Footer -->

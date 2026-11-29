@@ -81,7 +81,7 @@ class LoginController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('login')
+        return redirect('/index')
             ->with('success', __('ui.account_created'));
     }
 

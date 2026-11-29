@@ -493,4 +493,12 @@ return [
     'filter_period' => 'د راپور موده',
     'last_n_months' => 'وروستۍ :count میاشتې',
     'active_sim_cards' => 'فعال سیم کارتونه',
+    'profile' => 'پروفایل',
+    'update_profile' => 'پروفایل تازه کړئ',
+    'profile_updated' => 'ستاسې پروفایل تازه شو.',
+    'change_password' => 'پټنوم بدل کړئ',
+    'current_password' => 'اوسنی پټنوم',
+    'new_password' => 'نوی پټنوم',
+    'update_password' => 'پټنوم تازه کړئ',
+    'password_updated' => 'ستاسې پټنوم تازه شو او نورې ناستې وتړل شوې.',
 ];

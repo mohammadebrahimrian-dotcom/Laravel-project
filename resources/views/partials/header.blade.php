@@ -34,6 +34,7 @@
 
             <div class="nav-buttons">
                 @auth
+                    <a href="{{ route('profile.show') }}" class="btn btn-secondary">{{ __('ui.profile') }}</a>
                     @if (in_array(auth()->user()->role, ['Admin', 'Employee'], true))
                         <a href="{{ route('manage.dashboard') }}" class="btn btn-secondary">{{ __('ui.dashboard') }}</a>
                     @endif

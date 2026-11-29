@@ -164,25 +164,19 @@ php artisan serve
 
 1. Sign in with an active Admin account.
 2. Open `http://127.0.0.1:8000/manage/automation`.
-3. Show the Billing Automation, SIM Lifecycle, Package Lifecycle, Audit History, and University Demo sections.
+3. Show the Billing Automation, SIM Lifecycle, Package Lifecycle, Queue Health, and Audit History sections.
 4. Point out that mode is `Simulation`, automatic inactivation is disabled, and SMS/email/paid renewal are disabled.
-5. Click **Run Lifecycle Simulation**.
-6. Show the output:
-   - 75-day warning eligibility
-   - 90-day dormant candidate
-   - real deactivation prevented
-   - package expiration simulated
-   - paid renewal prevented
-   - duplicate event prevented
-7. Open a SIM detail page to demonstrate the SIM ↔ Service package relationship and lifecycle fields.
-
-CLI alternative:
+5. Explain that the page is intentionally read-only: the retired manual simulation button and command cannot label a manual run as automatic.
+6. Show the timestamped scheduler/queue execution history and the persisted lifecycle audit records already present in `automation_audit_logs`.
+7. Open a SIM detail page to demonstrate the SIM ↔ Service `belongsToMany` relationship and lifecycle fields.
+8. Run `php artisan schedule:list` to show configured unattended tasks without executing them.
+9. Run the isolated lifecycle tests to demonstrate the 75-day warning, 90-day candidate, activity cancellation, expiration, and duplicate prevention without changing MySQL records.
 
 ```powershell
-php artisan awcc:sim-package-demo
+php artisan test --filter=SimPackageLifecycleTest
 ```
 
-This command stores only simulation audit events and does not change production business records.
+The tests use SQLite `:memory:` and do not change production business records.
 
 ## 8. Verified results
 
@@ -191,8 +185,8 @@ The implementation and approved live migration were verified:
 ```text
 Laravel Pint: passed
 Blade compilation: passed
-Focused lifecycle and Automation Center tests: 18 passed, 123 assertions
-Complete Laravel suite: 89 passed, 800 assertions
+Focused SIM/package lifecycle tests: 14 passed, 77 assertions
+Complete Laravel suite: 100 passed, 836 assertions
 Migration dry-runs: passed for all three migrations
 Live migration status: Ran in batches 5, 6 and 7
 Pre/post protected record fingerprints: unchanged

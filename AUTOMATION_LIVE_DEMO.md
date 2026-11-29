@@ -1,65 +1,66 @@
-# د AWCC Automation ژوندۍ ننداره
+# د AWCC Automation خوندي ژوندۍ ننداره
 
-دا ننداره یوازې د پوهنتون لپاره جوړه شوې ده. ټول ازمایښتي ریکارډونه په `automation_demo_bills` جدول کې ساتل کېږي. اصلي `billings` جدول، د کاروونکو رولونه، ایمیلونه او اصلي Notifications نه بدلېږي.
+## مهم بدلون
 
-## ۱. د پروژې فولډر ته ننوتل
+پخوانۍ لاسي `awcc:automation-demo` قومانده او د **Run Demo** تڼۍ د Production-oriented Automation Center څخه لرې شوې دي. پخوانی `automation_demo_bills` جدول او تاریخي معلومات نه دي حذف شوي، خو نور باید د نوې نندارې لپاره ونه کارول شي.
+
+اوسنی Automation Center یوازې د اتومات اجراوو د څارنې لپاره دی؛ له Web پاڼې څخه Production Command نه چلوي.
+
+## ۱. پروژه چالانول
 
 ```powershell
 cd D:\phpLaravel\server
+php artisan serve
 ```
 
-## ۲. د Migration حالت کتل
+د فعال Admin حساب په وسیله Login وکړئ او دا پته خلاصه کړئ:
+
+```text
+http://127.0.0.1:8000/manage/automation
+```
+
+## ۲. د Automation Center ننداره
+
+استاد ته دا برخې وښایئ:
+
+- Billing Automation؛
+- SIM Lifecycle؛
+- Package Lifecycle؛
+- Queue Health؛
+- Automatic Execution History؛
+- Audit History.
+
+تشریح کړئ چې Manual Run تڼۍ نشته او هر Run د Scheduler یا Queue د سرچینې له مخې جلا ثبتېږي.
+
+## ۳. د Scheduler تنظیم تاییدول
 
 ```powershell
-php artisan migrate:status
+php artisan schedule:list
 ```
 
-نوی Migration باید د `Pending` په حالت کې ښکاره شي. دا Migration یوازې `automation_demo_bills` جدول جوړوي.
+دا قومانده یوازې تنظیم شوي وختونه ښيي او هېڅ Production Record نه بدلوي.
 
-## ۳. د SQL بدلون له تطبیق مخکې کتل
+## ۴. خوندي Automated Tests
 
 ```powershell
-php artisan migrate --pretend --path=database/migrations/2026_11_21_010000_create_automation_demo_bills_table.php
+php artisan test --compact
 ```
 
-`--pretend` هېڅ جدول نه جوړوي؛ یوازې هغه SQL ښيي چې Laravel به یې اجرا کړي.
+Tests په SQLite `:memory:` کې اجرا کېږي؛ موجود `awcc_management` معلومات نه بدلوي. د ۲۰۲۶-۱۱-۲۵ وروستۍ تایید شوې نتیجه:
 
-## ۴. یوازې د Demo جدول Migration تطبیقول
-
-```powershell
-php artisan migrate --path=database/migrations/2026_11_21_010000_create_automation_demo_bills_table.php
+```text
+100 tests passed
+836 assertions
+0 failures
 ```
 
-دا قومانده نوی Database نه جوړوي او یوازې په موجود `awcc_management` Database کې `automation_demo_bills` جدول زیاتوي.
+## ۵. د Production خوندیتوب
 
-## ۵. ژوندۍ Automation ننداره اجرا کول
+- Real SIM deactivation غیرفعال دی؛
+- SMS او Email delivery غیرفعال دي؛
+- Paid auto-renewal غیرفعال دی؛
+- Unverified activity د SIM د فعالیت په توګه نه منل کېږي؛
+- د Queue شپږ موجود Jobs د جلا اجازې پرته نه اجرا کېږي؛
+- په Windows کې Scheduler او Queue Worker لا د OS په کچه نصب شوي نه دي.
 
-```powershell
-php artisan awcc:automation-demo
-```
-
-قوماندې به لاندې مراحل وښيي:
-
-1. یو واضح Demo بل د `Pending` حالت او د پرون due date سره جوړېږي.
-2. د اصلي سیستم د due-date قانون په کارولو سره `Overdue` کېږي.
-3. Notification یوازې د `notified_at` وخت په ثبتولو سره په محلي ډول تمثیل کېږي.
-4. دوهم Notification check ثابتوي چې تکراري notification نه ثبتېږي.
-
-هیڅ ایمیل، Queue Job، Laravel Notification یا اصلي Billing ریکارډ نه کارول کېږي.
-
-## ۶. Automated Tests اجرا کول
-
-```powershell
-php artisan test --filter=AutomationLiveDemoTest
-```
-
-Tests ثابتوي چې:
-
-- اصلي `billings` ریکارډونه نه بدلېږي.
-- حالت له `Pending` څخه `Overdue` ته بدلېږي.
-- `notified_at` یوازې یو ځل ثبتېږي.
-- ایمیل، Notification او Queue Job نه لېږل کېږي.
-
-## مهم یادښت
-
-هر ځل چې `php artisan awcc:automation-demo` اجرا شي، یو نوی او واضح نښه شوی Demo ریکارډ جوړوي. دا ریکارډونه یوازې په `automation_demo_bills` جدول کې وي.
+د بشپړ مهالویش، Windows configuration او خوندي نندارې لپاره [docs/AUTOMATION_GUIDE.md](docs/AUTOMATION_GUIDE.md) او [docs/PRESENTATION_GUIDE_PS.md](docs/PRESENTATION_GUIDE_PS.md) وګورئ.

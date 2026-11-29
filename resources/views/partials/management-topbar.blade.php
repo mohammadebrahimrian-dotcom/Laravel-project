@@ -50,6 +50,7 @@
         <div class="admin-account-dropdown">
             @include('partials.language-switcher', ['id' => 'management-language-switcher'])
             <span class="admin-account-email">{{ auth()->user()->email }}</span>
+            <a class="admin-button admin-button-compact" href="{{ route('profile.show') }}">{{ __('ui.profile') }}</a>
             <section class="admin-photo-settings" aria-labelledby="profile-photo-heading">
                 <strong id="profile-photo-heading">{{ __('ui.profile_photo') }}</strong>
                 <form action="{{ route('manage.profile.photo.update') }}" method="POST" enctype="multipart/form-data">

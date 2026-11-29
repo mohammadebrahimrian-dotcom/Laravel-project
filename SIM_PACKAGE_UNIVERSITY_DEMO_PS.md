@@ -42,15 +42,27 @@ http://127.0.0.1:8000/manage/automation
 
 تشریح کړئ چې تر واقعي Telecom Activity Integration پورې سیستم اصلي SIM نه غیرفعالوي.
 
-## ۳. د ژوندۍ نندارې اجرا
+## ۳. د خوندي ژوندۍ نندارې اجرا
 
-د **Run Lifecycle Simulation** تڼۍ کېکاږئ.
+Automation Center اوس قصداً `read-only` دی. پخوانۍ **Run Lifecycle Simulation** تڼۍ او لاسي Demo Command لرې شوي، څو Manual اجرا د Automatic اجرا په نوم ونه ښودل شي.
 
-سیستم به یوازې په `automation_audit_logs` کې د `simulation` په نوم Audit Events ثبت کړي. د Production Business Tables معلومات نه بدلېږي.
+په PowerShell کې لومړی مهالویش وښایئ:
+
+```powershell
+php artisan schedule:list
+```
+
+بیا خوندي Lifecycle Tests اجرا کړئ:
+
+```powershell
+php artisan test --filter=SimPackageLifecycleTest
+```
+
+Tests په SQLite `:memory:` کې اجرا کېږي او د Production Business Tables معلومات نه بدلوي. په Automation Center کې موجود timestamp لرونکي Scheduler/Queue History او `automation_audit_logs` استاد ته وښایئ.
 
 ## ۴. د SIM د ۷۵ ورځو سناریو
 
-په **Latest University Demo Run** برخه کې دا Event وښایئ:
+په Audit History یا د Test output کې دا Event/قاعده وښایئ:
 
 ```text
 SIM Inactivity Warning
@@ -168,7 +180,7 @@ Duplicate Event Prevented
 - Event Type
 - دقیق Timestamp
 
-هر Demo Run جلا UUID لري، نو د هرې نندارې Events په اسانه پېژندل کېږي.
+هر ثبت شوی automatic run خپله Source او Timestamp لري؛ زاړه simulation events هم په روښانه `Simulation` Mode پېژندل کېږي.
 
 ## لنډه پایله
 

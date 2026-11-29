@@ -493,4 +493,12 @@ return [
     'filter_period' => 'Reporting period',
     'last_n_months' => 'Last :count months',
     'active_sim_cards' => 'Active SIM Cards',
+    'profile' => 'Profile',
+    'update_profile' => 'Update profile',
+    'profile_updated' => 'Your profile was updated.',
+    'change_password' => 'Change password',
+    'current_password' => 'Current password',
+    'new_password' => 'New password',
+    'update_password' => 'Update password',
+    'password_updated' => 'Your password was updated and other sessions were signed out.',
 ];

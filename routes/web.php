@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeaturesController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\ServiceController;
@@ -41,6 +42,15 @@ Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::prefix('profile')->middleware(['auth', 'active'])->group(function () {
+    Route::get('/', [ProfileController::class, 'show'])->name('profile.show');
+    Route::patch('/', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+    Route::get('/photo', [ProfilePhotoController::class, 'show'])->name('profile.photo');
+    Route::post('/photo', [ProfilePhotoController::class, 'update'])->name('profile.photo.update');
+    Route::delete('/photo', [ProfilePhotoController::class, 'destroy'])->name('profile.photo.destroy');
+});
 
 // ==================================
 // RESOURCE ROUTES - MIDTERM PROJECT

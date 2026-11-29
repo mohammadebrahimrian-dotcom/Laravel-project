@@ -37,80 +37,80 @@
                     <tbody>
                         <tr>
                             <td>SIM001</td>
-                            <td>0700123456</td>
-                            <td>احمد خان</td>
+                            <td>0700••••56</td>
+                            <td>{{ __('ui.customer') }} 1</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-01-15</td>
                             <td>{{ __('public.basic') }}</td>
                         </tr>
                         <tr>
                             <td>SIM002</td>
-                            <td>0700234567</td>
-                            <td> محمدی</td>
+                            <td>0700••••67</td>
+                            <td>{{ __('ui.customer') }} 2</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-02-20</td>
                             <td>{{ __('public.premium') }}</td>
                         </tr>
                         <tr>
                             <td>SIM003</td>
-                            <td>0700345678</td>
-                            <td>محمد علی</td>
+                            <td>0700••••78</td>
+                            <td>{{ __('ui.customer') }} 3</td>
                             <td><span class="simcard-status inactive">{{ __('public.inactive') }}</span></td>
                             <td>2026-1-10</td>
                             <td>{{ __('public.basic') }}</td>
                         </tr>
                         <tr>
                             <td>SIM004</td>
-                            <td>0700456789</td>
-                            <td> احمد</td>
+                            <td>0700••••89</td>
+                            <td>{{ __('ui.customer') }} 4</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-03-05</td>
                             <td>{{ __('public.premium') }}</td>
                         </tr>
                         <tr>
                             <td>SIM005</td>
-                            <td>0700567890</td>
-                            <td>عبدالله </td>
+                            <td>0700••••90</td>
+                            <td>{{ __('ui.customer') }} 5</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-01-28</td>
                             <td>{{ __('public.basic') }}</td>
                         </tr>
                         <tr>
                             <td>SIM006</td>
-                            <td>0700678901</td>
-                            <td> کریم</td>
+                            <td>0700••••01</td>
+                            <td>{{ __('ui.customer') }} 6</td>
                             <td><span class="simcard-status inactive">{{ __('public.inactive') }}</span></td>
                             <td>2026-02-15</td>
                             <td>{{ __('public.basic') }}</td>
                         </tr>
                         <tr>
                             <td>SIM007</td>
-                            <td>0700789012</td>
-                            <td> فاروق</td>
+                            <td>0700••••12</td>
+                            <td>{{ __('ui.customer') }} 7</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-04-10</td>
                             <td>{{ __('public.premium') }}</td>
                         </tr>
                         <tr>
                             <td>SIM008</td>
-                            <td>0700890123</td>
-                            <td> حسن</td>
+                            <td>0700••••23</td>
+                            <td>{{ __('ui.customer') }} 8</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-02-14</td>
                             <td>{{ __('public.basic') }}</td>
                         </tr>
                         <tr>
                             <td>SIM009</td>
-                            <td>0700901234</td>
-                            <td>یوسف </td>
+                            <td>0700••••34</td>
+                            <td>{{ __('ui.customer') }} 9</td>
                             <td><span class="simcard-status active">{{ __('public.active') }}</span></td>
                             <td>2026-03-22</td>
                             <td>{{ __('public.basic') }}</td>
                         </tr>
                         <tr>
                             <td>SIM010</td>
-                            <td>0701012345</td>
-                            <td> احمد</td>
+                            <td>0701••••45</td>
+                            <td>{{ __('ui.customer') }} 10</td>
                             <td><span class="simcard-status inactive">{{ __('public.inactive') }}</span></td>
                             <td>2026-1-01</td>
                             <td>{{ __('public.basic') }}</td>
@@ -134,8 +134,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status active">{{ __('public.active') }}</span>
                     </div>
-                    <div class="simcard-number">0700123456</div>
-                    <div class="simcard-owner">احمد خان</div>
+                    <div class="simcard-number">0700••••56</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 1</div>
                 </div>
 
                 <div class="simcard">
@@ -143,8 +143,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status active">{{ __('public.active') }}</span>
                     </div>
-                    <div class="simcard-number">0700234567</div>
-                    <div class="simcard-owner"> محمدی</div>
+                    <div class="simcard-number">0700••••67</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 2</div>
                 </div>
 
                 <div class="simcard">
@@ -152,8 +152,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status inactive">{{ __('public.inactive') }}</span>
                     </div>
-                    <div class="simcard-number">0700345678</div>
-                    <div class="simcard-owner">محمد علی</div>
+                    <div class="simcard-number">0700••••78</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 3</div>
                 </div>
 
                 <div class="simcard">
@@ -161,8 +161,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status active">{{ __('public.active') }}</span>
                     </div>
-                    <div class="simcard-number">0700456789</div>
-                    <div class="simcard-owner"> احمد</div>
+                    <div class="simcard-number">0700••••89</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 4</div>
                 </div>
 
                 <div class="simcard">
@@ -170,8 +170,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status active">{{ __('public.active') }}</span>
                     </div>
-                    <div class="simcard-number">0700567890</div>
-                    <div class="simcard-owner">عبدالله </div>
+                    <div class="simcard-number">0700••••90</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 5</div>
                 </div>
 
                 <div class="simcard">
@@ -179,8 +179,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status inactive">{{ __('public.inactive') }}</span>
                     </div>
-                    <div class="simcard-number">0700678901</div>
-                    <div class="simcard-owner"> کریم</div>
+                    <div class="simcard-number">0700••••01</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 6</div>
                 </div>
 
                 <div class="simcard">
@@ -188,8 +188,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status active">{{ __('public.active') }}</span>
                     </div>
-                    <div class="simcard-number">0700789012</div>
-                    <div class="simcard-owner"> فاروق</div>
+                    <div class="simcard-number">0700••••12</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 7</div>
                 </div>
 
                 <div class="simcard">
@@ -197,8 +197,8 @@
                         <span class="simcard-icon"><x-icon name="sim-card" /></span>
                         <span class="simcard-status active">{{ __('public.active') }}</span>
                     </div>
-                    <div class="simcard-number">0700890123</div>
-                    <div class="simcard-owner"> حسن</div>
+                    <div class="simcard-number">0700••••23</div>
+                    <div class="simcard-owner">{{ __('ui.customer') }} 8</div>
                 </div>
             </div>
         </div>

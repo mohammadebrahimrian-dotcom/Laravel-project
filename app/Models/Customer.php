@@ -14,6 +14,32 @@ class Customer extends Model
 
     protected $fillable = ['user_id', 'name', 'phone', 'email'];
 
+    public function maskedPhone(): string
+    {
+        $length = mb_strlen($this->phone);
+        if ($length <= 6) {
+            return str_repeat('•', $length);
+        }
+
+        return mb_substr($this->phone, 0, 4)
+            .str_repeat('•', $length - 6)
+            .mb_substr($this->phone, -2);
+    }
+
+    public function maskedName(): string
+    {
+        return collect(preg_split('/\s+/u', trim($this->name)) ?: [])
+            ->filter()
+            ->map(function (string $part): string {
+                $length = mb_strlen($part);
+
+                return $length <= 1
+                    ? '•'
+                    : mb_substr($part, 0, 1).str_repeat('•', $length - 1);
+            })
+            ->implode(' ');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

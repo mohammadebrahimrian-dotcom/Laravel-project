@@ -9,7 +9,7 @@
 
         body {
             color: #231F20;
-            font-family: "DejaVu Sans", sans-serif;
+            font-family: {{ in_array(app()->getLocale(), ['ps', 'fa'], true) ? 'xbriyaz' : '"DejaVu Sans", sans-serif' }};
             font-size: 9px;
             line-height: 1.45;
         }

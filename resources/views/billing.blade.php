@@ -39,8 +39,8 @@
                     <tbody>
                         <tr>
                             <td>INV001</td>
-                            <td>احمد خان</td>
-                            <td>0700123456</td>
+                            <td>{{ __('ui.customer') }} 1</td>
+                            <td>0700••••56</td>
                             <td>1,500 افغانی</td>
                             <td>1,500 افغانی</td>
                             <td>0 افغانی</td>
@@ -49,8 +49,8 @@
                         </tr>
                         <tr>
                             <td>INV002</td>
-                            <td> محمدی</td>
-                            <td>0700234567</td>
+                            <td>{{ __('ui.customer') }} 2</td>
+                            <td>0700••••67</td>
                             <td>2,300 افغانی</td>
                             <td>0 افغانی</td>
                             <td>2,300 افغانی</td>
@@ -59,8 +59,8 @@
                         </tr>
                         <tr>
                             <td>INV003</td>
-                            <td>محمد </td>
-                            <td>0700345678</td>
+                            <td>{{ __('ui.customer') }} 3</td>
+                            <td>0700••••78</td>
                             <td>500 افغانی</td>
                             <td>0 افغانی</td>
                             <td>500 افغانی</td>
@@ -69,8 +69,8 @@
 </tr>
 <tr>
 <td>INV004</td>
-<td> احمد</td>
-<td>0700456789</td>
+<td>{{ __('ui.customer') }} 4</td>
+<td>0700••••89</td>
 <td>3,200 افغانی</td>
 <td>3,200 افغانی</td>
 <td>0 افغانی</td>
@@ -79,8 +79,8 @@
                         </tr>
                         <tr>
                             <td>INV005</td>
-                            <td>عبدالله </td>
-                            <td>0700567890</td>
+                            <td>{{ __('ui.customer') }} 5</td>
+                            <td>0700••••90</td>
                             <td>1,800 افغانی</td>
                             <td>1,000 افغانی</td>
                             <td>800 افغانی</td>
@@ -89,8 +89,8 @@
                         </tr>
                         <tr>
                             <td>INV006</td>
-                            <td> کریم</td>
-                            <td>0700678901</td>
+                            <td>{{ __('ui.customer') }} 6</td>
+                            <td>0700••••01</td>
                             <td>0 افغانی</td>
                             <td>0 افغانی</td>
                             <td>0 افغانی</td>
@@ -99,8 +99,8 @@
                         </tr>
                         <tr>
                             <td>INV007</td>
-                            <td>عمر </td>
-                            <td>0700789012</td>
+                            <td>{{ __('ui.customer') }} 7</td>
+                            <td>0700••••12</td>
                             <td>4,500 افغانی</td>
                             <td>4,500 افغانی</td>
                             <td>0 افغانی</td>
@@ -109,8 +109,8 @@
                         </tr>
                         <tr>
                             <td>INV008</td>
-                            <td> حسن</td>
-                            <td>0700890123</td>
+                            <td>{{ __('ui.customer') }} 8</td>
+                            <td>0700••••23</td>
                             <td>2,100 افغانی</td>
                             <td>2,100 افغانی</td>
                             <td>0 افغانی</td>
@@ -119,8 +119,8 @@
                         </tr>
                         <tr>
                             <td>INV009</td>
-                            <td>یوسف </td>
-                            <td>0700901234</td>
+                            <td>{{ __('ui.customer') }} 9</td>
+                            <td>0700••••34</td>
                             <td>1,600 افغانی</td>
                             <td>500 افغانی</td>
                             <td>1,100 افغانی</td>
@@ -129,8 +129,8 @@
                         </tr>
                         <tr>
                             <td>INV010</td>
-                            <td> احمد</td>
-                            <td>0701012345</td>
+                            <td>{{ __('ui.customer') }} 10</td>
+                            <td>0701••••45</td>
                             <td>0 افغانی</td>
                             <td>0 افغانی</td>
                             <td>0 افغانی</td>
@@ -154,7 +154,7 @@
             <div class="billing-grid">
                 <div class="billing-card">
                     <div class="billing-header">
-                        <span class="billing-customer">احمدخان</span>
+                        <span class="billing-customer">{{ __('ui.customer') }} 1</span>
                         <span class="billing-status paid">{{ __('public.paid') }}</span>
                     </div>
                     <div class="billing-details">
@@ -179,7 +179,7 @@
 
                 <div class="billing-card">
                     <div class="billing-header">
-                        <span class="billing-customer"> محمدی</span>
+                        <span class="billing-customer">{{ __('ui.customer') }} 2</span>
                         <span class="billing-status pending">{{ __('public.pending') }}</span>
                     </div>
                     <div class="billing-details">
@@ -204,7 +204,7 @@
 
                 <div class="billing-card">
                     <div class="billing-header">
-                        <span class="billing-customer">محمد</span>
+                        <span class="billing-customer">{{ __('ui.customer') }} 3</span>
                         <span class="billing-status overdue">{{ __('public.overdue') }}</span>
                     </div>
                     <div class="billing-details">
@@ -229,7 +229,7 @@
 
                 <div class="billing-card">
                     <div class="billing-header">
-                        <span class="billing-customer">احمد</span>
+                        <span class="billing-customer">{{ __('ui.customer') }} 4</span>
                         <span class="billing-status paid">{{ __('public.paid') }}</span>
                     </div>
                     <div class="billing-details">
@@ -254,7 +254,7 @@
 
                 <div class="billing-card">
                     <div class="billing-header">
-                        <span class="billing-customer">عبدالله </span>
+                        <span class="billing-customer">{{ __('ui.customer') }} 5</span>
                         <span class="billing-status pending">{{ __('public.pending') }}</span>
                     </div>
                     <div class="billing-details">
@@ -279,7 +279,7 @@
 
                 <div class="billing-card">
                     <div class="billing-header">
-                        <span class="billing-customer">عمر </span>
+                        <span class="billing-customer">{{ __('ui.customer') }} 6</span>
                         <span class="billing-status paid">{{ __('public.paid') }}</span>
                     </div>
                     <div class="billing-details">

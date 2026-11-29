@@ -493,4 +493,12 @@ return [
     'filter_period' => 'بازه گزارش',
     'last_n_months' => ':count ماه اخیر',
     'active_sim_cards' => 'سیم‌کارت‌های فعال',
+    'profile' => 'پروفایل',
+    'update_profile' => 'به‌روزرسانی پروفایل',
+    'profile_updated' => 'پروفایل شما به‌روزرسانی شد.',
+    'change_password' => 'تغییر رمز عبور',
+    'current_password' => 'رمز عبور فعلی',
+    'new_password' => 'رمز عبور جدید',
+    'update_password' => 'به‌روزرسانی رمز عبور',
+    'password_updated' => 'رمز عبور شما به‌روزرسانی و نشست‌های دیگر خارج شدند.',
 ];

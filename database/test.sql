@@ -1,3 +1,2 @@
-
-
-select * from user;
+-- Legacy scratch file retained intentionally without executable SQL.
+-- The AWCC schema is managed exclusively through Laravel migrations.
