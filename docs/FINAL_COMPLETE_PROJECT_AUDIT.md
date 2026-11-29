@@ -25,6 +25,7 @@ The application is **not yet an unattended production deployment**. Production H
 | Composer security audit | **PASS** | Authorized online `composer audit --locked --format=json`: 0 advisories, 0 abandoned packages |
 | npm clean install/audit | **PASS** | Exact lock install; 0 vulnerabilities across 102 dependencies |
 | Vite production build | **PASS** | Vite 8.4.0; 3 modules transformed; manifest/CSS/JS generated |
+| GitHub Actions | **PASS** | `AWCC verification` run #2 completed successfully for pushed commit `5641622` |
 | Authenticated browser | **PASS** | Three roles; protected pages/interactions; desktop/mobile; LTR/RTL |
 | Live record preservation | **PASS** | 20 users, 21 customers, 15 SIMs, 15 services, 14 bills — unchanged |
 | Temporary audit files | **PASS** | Browser/duplicate scripts and isolated SQLite database removed |
@@ -66,7 +67,7 @@ The branch was fast-forwarded from `7ef9ad0` through:
 
 The four code fixes were reconciled with stronger local privacy and duplicate-prevention changes. Two stash conflicts retained the combined behavior: transactions plus validation, pagination, masked names/phones, and non-database public references.
 
-`.github/workflows/awcc-tests.yml` runs isolated Laravel checks and a lockfile-driven frontend job on branch pushes/manual dispatch. It uses `npm ci --ignore-scripts`. A remote GitHub Actions result is not claimed until the final pushed commit runs.
+`.github/workflows/awcc-tests.yml` runs isolated Laravel checks and a lockfile-driven frontend job on branch pushes/manual dispatch. It uses `npm ci --ignore-scripts`. GitHub Actions `AWCC verification` run #2 completed successfully for commit `5641622`.
 
 ## 5. Resolved security, privacy, and integrity issues
 
@@ -163,7 +164,6 @@ Remaining production blockers:
 5. Perform a backup/restore drill against a non-production recovery target.
 6. Configure centralized monitoring, alerting and log rotation.
 7. Obtain approval and clean duplicates before database unique constraints.
-8. Observe GitHub Actions for the pushed final commit.
 
 ## 10. Modified-file and secret review
 
